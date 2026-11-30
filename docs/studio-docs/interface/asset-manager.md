@@ -52,6 +52,8 @@ You can upload files in two ways:
 
 Supported file types include: JPG, PNG, WebP, AVIF, SVG, MP4, MOV, PDF, CSV, XLS, and more.
 
+Images can also be compressed as you upload them, with one of your presets. See [Compressing on Upload](#compressing-on-upload).
+
 Images, video, audio and PDFs open in the browser when you visit their URL. Every other file (CSV, XLS, HTML, text, …) downloads instead, so an uploaded page can never run on Etch's own address with your session. Using such files from a page, as a stylesheet, script or font, works as usual.
 
 Scripts and AI agents can manage the library too, through the [`etch.assets` API](../public-api/assets.md).
@@ -196,3 +198,28 @@ If you find yourself using the same compression settings often, you can save the
 - Presets can be edited or deleted at any time.
 
 A preset stores: compression level, output format, resize options, and the overwrite preference.
+
+## Compressing on Upload
+
+Instead of compressing images after you upload them, you can have Etch compress them as they upload, using one of your [compression presets](#compression-presets):
+
+1. In the builder, open **Settings** (bottom of the left rail).
+2. On the **General** tab, turn on **Compress Images on Upload**.
+3. Choose a **Preset**. If you haven't chosen one yet, the first preset is picked for you.
+4. Click **Save changes**.
+
+From then on, every JPG, PNG, WebP or AVIF image you upload with **Upload Assets**, by dragging files into the content area or by dropping them on a collection, is compressed with that preset. Only the compressed file is stored, so the preset's overwrite preference doesn't apply here.
+
+These are uploaded as they are:
+
+- **Other file types**, such as SVG, GIF, video or PDF.
+- **Animated images** (animated PNG, WebP or AVIF), since compressing would keep only the first frame.
+- **Images the preset wouldn't make smaller.**
+
+The 24.9 MiB size limit applies to the compressed file, so a large photo that the preset brings under the limit is accepted.
+
+If the chosen preset is deleted, uploads go through uncompressed and a warning tells you so. Settings shows the same warning until you choose another preset.
+
+:::info
+The setting only covers uploads in the Asset Manager. Images you save as new from the Image Editor are stored as you edited them, and scripts or AI agents using the [`etch.assets` API](../public-api/assets.md) choose their own compression with its `compress` option.
+:::
