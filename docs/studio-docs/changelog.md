@@ -7,238 +7,228 @@ sidebar_position: 402
 
 Every change shipped to Etch Studio, newest first.
 
+## December 1, 2026 {#2026-12-01}
+
+- **Studio updates now live here**
+
+  Etch Studio's changelog has moved to Quackback, alongside feedback and support.
+
+  Read new announcements and browse earlier releases here. Look for the **Etch Studio** label to distinguish Studio updates from Etch WP updates.
+
+  Where an update addresses feedback from the Etch Studio board, we've linked the request so you can follow it through to release.
+
+## November 30, 2026 {#2026-11-30}
+
+- **Compress images automatically on upload**
+
+  Turn on **Compress Images on Upload** in **Settings → General**, choose a preset, and images you upload in the Asset Manager are compressed right away.
+
+  Animated images, and images the preset wouldn't make smaller, stay as they are.
+
+  Compressed images keep their color profile, so photos from phones and cameras no longer look duller after compression.
+
+## November 27, 2026 {#2026-11-27}
+
+- **Clearer deployment setup and progress**
+
+  New websites are ready to deploy with less setup, and **Deployment settings** show what still needs attention.
+
+  When you deploy, Studio shows each step as it runs, with a progress bar and counts of pages built and files uploaded. It also tells you when a domain could not redirect to your primary domain.
+
+  Deployment progress arrived on November 18; setup improvements followed on November 27.
+
+## November 24, 2026 {#2026-11-24}
+
+- **Feedback and support without leaving Studio**
+
+  Ask for help and leave feedback without leaving the builder. Open **Feedback &amp; Support** at the bottom of the sidebar.
+
+  You're already signed in with your Studio account, so there's no separate support login.
+
+## November 16, 2026 {#2026-11-16}
+
+- **Let AI agents configure Automatic.css**
+
+  AI agents can now turn Automatic.css on and change its settings, including brand colors, fonts, content widths and buttons.
+
+  Instead of writing CSS over your configuration, agents can work with Automatic.css itself. Every change stays editable in the Automatic.css dashboard.
+
+## November 13, 2026 {#2026-11-13}
+
+- **Duplicate websites from the dashboard again**
+
+  You can copy a website from its card on the dashboard again.
+
+  Use a copy as a starting point for another website or as a manual safety copy before making changes. This restores website duplication; it doesn't add automatic backups or revision history.
+
+## November 12, 2026 {#2026-11-12}
+
+- **See who's editing and hand over control**
+
+  Studio shows when someone else—or another of your tabs—has a website open. You can see this in the builder's action bar and on each website's dashboard card.
+
+  When several people have a website open, only one can save. The others can see who's editing and ask for control.
+
+  **If the editor doesn't answer a control request within 30 seconds, control passes to the requester and the previous editor loses anything they hadn't saved.**
+
+  An AI agent working on a website asks for editing control before it writes and hands it back when it finishes.
+
+  Presence arrived on November 5, editing control on November 11, and dashboard presence and agent control on November 12.
+
+- **Preview the builder as your client**
+
+  Use **View as client** to see a client's editing experience, then switch back to your admin view.
+
+  Show content only while a client edits the website, or while you preview it as a client, with a condition on `environment.clientEditor`.
+
+  Published sites now render with `environment.current` set to `"frontend"`, so content intended only for the builder no longer appears on them.
+
+  Client preview arrived on November 11; client-only conditions and the published-site fix followed on November 12.
+
 ## November 11, 2026 {#2026-11-11}
 
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Visible quick notes**
+- **Builder fixes**
 
-  Quick Notes stay in view when you hover over an element that extends beyond the canvas.
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **View as client**
-
-  Preview the builder as a client to see their editing experience, then switch back to your admin view.
+  - **November 11 — Quick Notes:** notes stay in view when you hover over an element extending beyond the canvas.
+  - **November 5 — Client component highlights:** hovering inside a component highlights the component rather than its individual elements.
+  - **November 4 — Component reordering:** while editing a component, you can drag its elements into a new order in the Structure panel again.
 
 ## November 10, 2026 {#2026-11-10}
 
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Better guidance for AI agents**
+- **Better AI guidance and configurable BEM naming**
 
-  Agents connected through the AI Connector now learn how to build pages the Etch way before they start: sections and containers, dynamic images, styles, components and SEO. They also get a clear error instead of silently changing nothing when they misspell a setting.
+  Agents connected through the AI Connector now receive guidance on building pages the Etch way before they start: sections and containers, dynamic images, styles, components and SEO.
 
-- <span className="badge changelog-badge changelog-badge--new">New</span> **BEM class names for agents**
+  Misspelled settings get clearer errors instead of silently changing nothing.
 
-  Choose in Settings → AI whether agents name classes the BEM way. It is on by default, and always on while Automatic.css is enabled.
-
-## November 5, 2026 {#2026-11-05}
-
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **Clearer component highlights for clients**
-
-  Hovering inside a component highlights the component instead of its individual elements.
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **See who else is editing**
-
-  The action bar warns you when someone else, or another of your tabs, has the website open.
-
-## November 4, 2026 {#2026-11-04}
-
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **Reordering inside components**
-
-  While you edit a component, its elements are no longer locked in place in the Structure panel, so you can drag them into a new order again.
+  In **Settings → AI**, choose whether agents use BEM class names. BEM naming is on by default and stays on while Automatic.css is enabled.
 
 ## November 3, 2026 {#2026-11-03}
 
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Field presets and copy & paste**
+- **Build Content Hub fields faster with presets and copy & paste**
 
-  Add a ready-made set of fields, copy fields from one content type to another, or delete all fields at once, from the ··· menu next to the content type name in the Content Hub's Fields view.
+  In the Content Hub's **Fields** view, open the **···** menu next to a content type's name to:
 
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Lighter content queries**
+  - Add a ready-made set of fields.
+  - Copy fields from one content type to another.
+  - Delete all fields at once.
 
-  Pass omit to queryContent() in a JavaScript data source to leave parts of each item out, linked items included. For example, omit: ['content'] skips page content, so a menu or listing that only needs titles and slugs loads far less.
+- **More flexible dynamic content and lighter queries**
+
+  ### Fall back to another value
+
+  Use `??` or `||` in a dynamic expression. For example, `{this.fields.metaTitle || this.title}` uses the page title when the meta title is empty.
+
+  ### Cleaner field keys
+
+  New Content Hub fields get camelCase keys, such as `heroImage`. Field keys can no longer contain hyphens.
+
+  ### Leave unused content out of queries
+
+  Pass `omit` to `queryContent()` in a JavaScript data source to leave parts of each item out, including linked items. For example, `omit: ['content']` skips page content, so a menu or listing that only needs titles and slugs loads far less.
+
+  Fallback expressions and field-key changes arrived on October 29; query omissions followed on November 3.
 
 ## November 2, 2026 {#2026-11-02}
 
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Deploy through the AI Connector**
+- **Deploy your site through the AI Connector**
 
   Agents connected through the AI Connector can now deploy your site to Cloudflare.
 
+  Ask your agent to deploy as part of its workflow, rather than switching back to Studio to start the deployment yourself.
+
+## October 30, 2026 {#2026-10-30}
+
+- **October fixes and improvements**
+
+  - **October 28 — Canvas scrolling:** clicking a block no longer scrolls the page. Selecting a block in a loop scrolls to its nearest copy.
+  - **October 27 — Link editing:** clicking into a link's text keeps it editable instead of dropping out on the first click.
+  - **October 27 — Canvas outlines:** only the block under your pointer is outlined, and component parts no longer look separately selectable.
+  - **October 25 — Icons:** image, duplicate and edit icons were refreshed, with clearer ordering for Content Hub item actions.
+  - **October 24 — Sidebar:** a dedicated Builder button and clearer indications of the open area and unavailable areas.
+  - **October 22 — Errors:** failed settings saves and actions your role doesn't allow explain why.
+  - **October 22 — File uploads:** files other than images, video, audio or PDFs download instead of opening in the browser.
+  - **October 22 — Asset names:** renaming or replacing an asset with an already-taken name shows an error instead of breaking it.
+  - **October 21 — Search preview:** the preview no longer jumps around while loading.
+  - **October 20 — Settings:** saved settings reload the site with the new values right away.
+  - **October 20 — Cloudflare:** connecting Cloudflare links it to the correct workspace.
+  - **October 20 — Saves:** failed saves and deletes show an error instead of appearing successful.
+  - **October 20 — Canonical URLs:** special characters are escaped correctly.
+
 ## October 29, 2026 {#2026-10-29}
 
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Fallbacks in expressions**
+- **More control over SEO, redirects, and error pages**
 
-  Use ?? or || in a dynamic expression to fall back to another value when the first is empty, for example \{this.fields.metaTitle || this.title\}.
+  ### Page titles and search appearance
 
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Social image from a URL or expression**
+  Set page titles and meta descriptions in the Route Manager's SEO panel, using inherited defaults and route-specific overrides. Length guidance warns when the text your page will actually show is longer than search results display.
 
-  A route's social image can now be a URL or a dynamic expression, as well as an image from the media library.
+  New routes under the site root start with a title that puts each page's title before the site's. Social images can come from the media library, a URL or a dynamic expression.
 
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **camelCase field keys**
+  ### Canonical URLs and search visibility
 
-  New Content Hub fields get camelCase keys, like heroImage, so they read cleanly in dynamic expressions. Field keys can no longer contain hyphens.
+  Generate canonical URLs automatically or override them per route. Make sure the public site URL is configured correctly. Canonicals are hints to search engines, not redirects.
+
+  Use route-level search visibility to keep selected pages out of search results while leaving them available to visitors. Visibility can inherit from a parent route. This uses noindex instructions, not access control, and doesn't guarantee immediate removal of existing search results.
+
+  ### Redirects and custom 404 pages
+
+  Send visitors to an internal or external address with the redirect status you choose. Redirects take effect on the published site; this covers individual destinations, not wildcard or regex rules.
+
+  Set a 404 page per route, or inherit one from its parent. Choose a content record rendered through the applicable template; selecting a template record directly isn't included.
+
+  ### SEO through the AI Connector
+
+  Connected agents can read and set route SEO, including titles, descriptions, social images, search visibility and redirects, and check the result across pages.
+
+  These improvements shipped between October 20 and October 29.
 
 ## October 28, 2026 {#2026-10-28}
 
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Client editing**
+- **Invite clients to edit content—not your design**
 
-  Invite clients to edit page text and links, replace images and SVG icons, update component properties, and manage Content Hub items. Clients can publish changes while design and code controls stay out of their way.
+  Give someone the **Client** role so they can update content and publish changes without code, design, structure or settings controls getting in the way.
 
-  [Share feedback on Quackback](https://digitalgravy.quackback.io/)
+  Clients can:
 
-- <span className="badge changelog-badge changelog-badge--new">New</span> **SEO through the AI Connector**
+  - Edit existing page text and links.
+  - Replace page images and their alt text, and update SVG icons.
+  - Update component-instance properties.
+  - Create and edit Content Hub items.
+  - Publish changes.
 
-  Agents connected through the AI Connector can now read and set each route's SEO, from title and description to social image, search visibility and redirects, and check the result for every page at once.
+  Content-type definitions and the website's design stay with the rest of the team. This is a fixed Client role, not configurable per-content-type or per-field permissions. It doesn't add content deletion, rich-text fields or a white-labelled client portal.
 
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Page titles for new routes**
+  Early client-editing fixes keep the editing popover inside the window, close it on outside clicks, and show a component's settings when editing something inside it.
 
-  A new route under the site root starts with a title that puts each page's own title in front of the site's, instead of naming every page after the site.
-
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **Steadier canvas scrolling**
-
-  Clicking a block on the canvas no longer scrolls the page, and selecting a block in a loop scrolls to its nearest copy.
+  The Client role arrived on October 22, Content Hub and page-image editing on October 23, and further client-editing improvements through October 28.
 
 ## October 27, 2026 {#2026-10-27}
 
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **The Content Hub now has multiple views**
+- **Publish pages from a data source**
 
-  The Content Hub now offers three views for editing content: popover, drawer, and fullscreen. Switch between them as you work, and the Content Hub remembers your preferred preview view.
+  Add a data source to a dynamic route to publish a page for each item it returns.
 
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Routes from data sources**
+  Template previews and the search preview use those items too, so you can work with the same data before publishing.
 
-  Add a data source to a dynamic route to publish a page for each item it returns. Template previews and the search preview use those items too.
+  [Read the routing documentation](https://docs.etchwp.com/studio/routing#pages-from-a-data-source).
 
-  [Documentation](https://docs.etchwp.com/studio/routing#pages-from-a-data-source)
+- **Choose how you work in the Content Hub**
 
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **Editing link text**
+  The Content Hub offers **popover, drawer and fullscreen** views for editing content. Switch between them as you work; Studio remembers your preferred preview view.
 
-  Clicking into a link's text now keeps it editable instead of dropping out on the first click.
+  You can also search content types and items from the command palette and open them directly.
 
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **One outline at a time**
-
-  The canvas now outlines only the block under your pointer, and the parts of a component no longer look separately selectable.
-
-## October 26, 2026 {#2026-10-26}
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **SEO length guidance**
-
-  Title and description fields show a length bar and warn when the text is longer than search results display, counted on the text your page will actually show.
-
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **Smoother client editing**
-
-  The client editing popover now stays inside the window, closes when you click elsewhere on the page, and shows a component's settings when you edit something inside it.
-
-## October 25, 2026 {#2026-10-25}
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Refreshed icons**
-
-  Image, duplicate and edit icons were redrawn, and Content Hub item actions use them in a clearer order.
-
-## October 24, 2026 {#2026-10-24}
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Clearer builder sidebar**
-
-  The sidebar has its own Builder button and shows more clearly which area is open and which ones you can't use.
-
-## October 23, 2026 {#2026-10-23}
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Clients can edit images**
-
-  Clients can replace an image and its alt text right on the page.
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Clients can manage content**
-
-  Clients can create and edit Content Hub items, while content types stay with the rest of the team.
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Jump to content from the command palette**
-
-  Search content types and items from the command palette and open them directly.
+  Command-palette navigation arrived on October 23; the additional Content Hub views followed on October 27.
 
 ## October 22, 2026 {#2026-10-22}
 
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Invite members**
+- **Manage multiple workspaces and website access**
 
-  Invite people to your workspace from the Members page.
+  Belong to more than one workspace and switch between them. Studio opens the last workspace you used.
 
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Client role**
+  From the **Members** page, invite people, change their roles and choose which websites they can access—without sharing your login.
 
-  Give someone the Client role so they can edit and publish content without code, design, structure or settings controls getting in the way.
+  Website access determines where a member can work; their role determines what they can do there. Removing someone from a workspace no longer deletes their account.
 
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Unread updates indicator**
-
-  A dot on the What's new button shows when there are changes you haven't seen yet.
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Clearer error messages**
-
-  When settings fail to save, or your role doesn't allow an action, the message now tells you why.
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Safer file uploads**
-
-  Uploaded files that aren't images, video, audio or PDF are downloaded instead of opened in the browser.
-
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **Redirects on published sites**
-
-  Redirects now take effect on the published site.
-
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **Asset name conflicts**
-
-  Renaming or replacing an asset with a name that's already taken now shows an error instead of breaking the asset.
-
-## October 21, 2026 {#2026-10-21}
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Redirects per route**
-
-  Send a route's visitors to another address with the status you choose, from the new Redirects & Errors tab. Redirects are published with the site.
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Error page per route**
-
-  Any route can now set its own 404 page. Routes without one show which page they inherit.
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **What's new**
-
-  Open the changelog from the dashboard sidebar or from the builder.
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Automatic canonical URL**
-
-  The canonical URL field has an automatic mode that fills it in for you.
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **SEO panel tabs**
-
-  The SEO panel is organized in tabs, and search visibility is picked with a single segmented choice.
-
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **Steady search preview**
-
-  The search preview no longer jumps around while it loads.
-
-## October 20, 2026 {#2026-10-20}
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Multiple workspaces**
-
-  Belong to more than one workspace and switch between them. Etch Studio opens the last one you used.
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Member roles and access**
-
-  Change a member's role and choose which websites they can reach from the Members page.
-
-- <span className="badge changelog-badge changelog-badge--new">New</span> **Canonical URL per route**
-
-  A route can set its own canonical URL for its pages.
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **SEO Essentials panel**
-
-  The SEO panel was redesigned and simplified.
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Settings apply right away**
-
-  The site reloads with the new values as soon as you save.
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Cloudflare connection**
-
-  Connecting Cloudflare now links it to the correct workspace.
-
-- <span className="badge changelog-badge changelog-badge--improved">Improved</span> **Removing members**
-
-  Removing someone from a workspace no longer deletes their account.
-
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **Failed saves are reported**
-
-  A save or delete that fails now shows an error instead of looking like it succeeded.
-
-- <span className="badge changelog-badge changelog-badge--fixed">Fixed</span> **Canonical URLs with special characters**
-
-  Canonical URLs that contain special characters are now escaped correctly.
+  These changes shipped between October 20 and October 22. Workspace switching isn't the same as switching between separate login identities.
