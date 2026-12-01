@@ -25,16 +25,8 @@ The Content Manager allows you to create, edit, delete, and navigate to any post
 
 ## Custom Post Types
 
-:::warning
-This area of Etch is mainly for proof-of-concept and playground purposes only. It's not recommended to use this area in production due to current limitations.
-:::
-
 The Content Manager allows you to create, edit, and delete Custom Post Types as well as navigate to any post in any type across the project. More custom post type feaures as well as inline and bulk editing controls are coming to the Content Manager soon.
 
 ## Custom Fields
-
-:::warning
-This area of Etch is mainly for proof-of-concept and playground purposes only. It's not recommended to use this area in production due to current limitations.
-:::
 
 The Content Manager allows you to create, edit, and delete Custom Fields and Custom Field Groups as well as control where they're assigned. More custom field features as well as inline and bulk editing controls are coming to the Content Manager soon.
