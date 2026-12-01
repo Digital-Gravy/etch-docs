@@ -14,6 +14,18 @@ This page walks through setting up a shop with Etch: what you need, what Etch do
 
 There is nothing to switch on. The integration starts as soon as both Etch and WooCommerce are active.
 
+### The feature flag
+
+The integration sits behind the [feature flag](../../feature-flags/index.md) `ENABLE_WOOCOMMERCE_INTEGRATION`, which is **on** by default. To run WooCommerce on a site without Etch's integration, turn it off in `wp-content/uploads/etch/flags.user.json`:
+
+```json
+{
+  "ENABLE_WOOCOMMERCE_INTEGRATION": "off"
+}
+```
+
+With the flag off, WooCommerce works as without Etch's integration: the WooCommerce tab in the settings, the elements, the loop type and the WooCommerce templates don't appear, `wp etch starter` refuses to run, and WooCommerce elements already in your content render nothing, while the content itself is kept. Remove the line, or set it to `"on"`, to switch the integration back on.
+
 ## What happens when WooCommerce is active
 
 Etch adds the integration and leaves your content alone. Nothing is created or placed in your pages until you install a starter.
@@ -21,9 +33,9 @@ Etch adds the integration and leaves your content alone. Nothing is created or p
 | Where | What you get |
 | --- | --- |
 | Dynamic data | `this.woo` on products, and `woo.cart`, `woo.checkout`, `woo.shop`, `woo.account`, `woo.order` and `woo.shipping` everywhere. See [Product data and loops](./product-data.md). |
-| Loops | The **WooCommerce Products** loop type. |
+| Loops | The **Products** loop type in the **WooCommerce** group (`woo-products`). |
 | Elements | **Add WooCommerce Hook**, **Store Notices**, **Cart Region**, **Product Region**, **Checkout** and the four checkout pieces in the element bar; all but the hook in the command bar (search "woo"). See [Elements](./woocommerce.md#elements). |
-| Templates | A **WooCommerce** group in the template hub with cart, checkout, order confirmation, product search, category, tag and attribute archives. Single product and shop archive are under **Products**. Etch supplies the cart, checkout and order confirmation templates. See [Shop pages and templates](./shop-pages.md). |
+| Templates | A **WooCommerce** group in the template hub with cart, checkout, order confirmation, product search, category, tag and attribute archives, and WooCommerce's coming soon page. Single product and shop archive are under **Products**. Etch supplies the cart, checkout and order confirmation templates. See [Shop pages and templates](./shop-pages.md). |
 | Settings | A **WooCommerce** tab in Etch's settings with the starters and the option to remove WooCommerce's styles. |
 
 Your shop keeps working as before. The cart and checkout pages show WooCommerce's own Cart and Checkout blocks inside Etch's templates until you replace them.
@@ -34,7 +46,9 @@ The template hub lists the templates the theme and WooCommerce provide. When you
 
 The six starters are complete, working designs built from regions, dynamic data and WooCommerce's own forms. They are never installed automatically, and Etch never removes WooCommerce's blocks or shortcodes by itself: you install the starters when you want them, and after that they are your own components.
 
-Install them under **Settings → WooCommerce → Starters** in the builder. Each starter has an **Install** button. A starter that belongs on a page or template is placed there when you install it. The page's or template's previous content is kept, and **Remove** puts it back. Installing saves your unsaved changes and then reloads the builder, so it knows the new components and styles.
+Install them under **Settings → WooCommerce → Starters** in the builder. Each starter has an **Install** button. A starter that belongs on a page or template is placed there when you install it. The page's or template's previous content is kept, and **Remove** puts it back.
+
+Installing and removing take effect in the open builder right away. Nothing is saved for you and the builder doesn't reload, so your undo history, selection and panels stay. Your unsaved edits stay unsaved, and undo doesn't take the starter's components and styles away again. A page the starter changed loads again, unless you have unsaved edits on it: then your version stays, and a message tells you that saving it replaces the starter's content.
 
 **Set up shop** at the top of the list installs every missing starter in one go and places each one. It shows first what goes where. The steps below install them one by one.
 
@@ -44,7 +58,7 @@ Install them under **Settings → WooCommerce → Starters** in the builder. Eac
 
 ### 1. Install the cart
 
-Click **Install** next to **Woo Cart**. This adds the components **Woo Cart**, **Woo Cart Lines**, **Woo Cart Totals**, **Woo Cart Shipping**, **Woo Order Bump**, **Woo Cart Drawer** and **Woo Cart Button**, their styles and two loops for the order bump. It puts **Woo Cart** on WooCommerce's cart page in place of WooCommerce's Cart block, inside a section and container with the page title as heading. The component holds only the cart; the section, container and title are ordinary elements of the page.
+Click **Install** next to **Woo Cart**. This adds the components **Woo Cart**, **Woo Cart Empty**, **Woo Cart Lines**, **Woo Cart Totals**, **Woo Cart Shipping**, **Woo Order Bump**, **Woo Cart Drawer** and **Woo Cart Button**, their styles, two loops for the order bump and one for the products of the empty cart. It puts **Woo Cart** on WooCommerce's cart page in place of WooCommerce's Cart block, inside a section and container with the page title as heading. The component holds only the cart; the section, container and title are ordinary elements of the page.
 
 Then put **Woo Cart Button** and **Woo Cart Drawer** in your header, or install **Woo Header**, which contains both. See [Cart and checkout](./cart-and-checkout.md#the-woo-cart-starter).
 
@@ -64,7 +78,7 @@ Click **Install** next to **Woo Account**. This adds **Woo Account**, **Woo Acco
 
 ### 4. Install the product page
 
-Click **Install** next to **Woo Product**. It puts **Woo Product** into the **Single product** template: gallery, price, WooCommerce's add to cart form with its variation choices, reviews and related products. Germanized's price notes and similar output of other plugins show in it. See [Product pages](./product-pages.md#the-woo-product-starter).
+Click **Install** next to **Woo Product**. It puts **Woo Product** into the **Single product** template: a gallery that slides and opens images large, price and stock, WooCommerce's add to cart form with its variation choices as buttons, description and reviews in panels that fold, and related products. Germanized's price notes and similar output of other plugins show in it. See [Product pages](./product-pages.md#the-woo-product-starter).
 
 ### 5. Install the shop pages
 
@@ -93,7 +107,9 @@ The starters work on phones too: the header puts the search on its own row, the 
 - **Starters belong to you after installing.** Restyle and change them like any component. Updating Etch does not change installed starters.
 - **No update in place.** The settings show which starters are installed. To get a newer version of a starter, remove it and install it again; **your changes to the starter are lost**.
 - **Remove** deletes the starter's components, the styles and loops it added, and puts back what its pages and templates held before. The dialog asks first. It names the pages edited since installing, whose edits are lost, and other content that uses the starter, which loses those elements. Styles that another installed starter also uses stay. A starter that another installed starter needs (Woo Cart while Woo Header is installed) can only be removed after that one.
+- **Where a starter sits.** On the cart, checkout and My account pages, a starter is placed inside a section and a container with the page title. In the product and shop templates, it goes straight into the template's `main` and section: **Woo Product** and **Woo Shop** are Etch containers themselves, so they keep the content width when you drop them into a section by hand.
 - **Side gutter.** The section a starter is placed in carries the class `woo-section`, and Woo Header has its own, with `padding-inline: var(--gutter, clamp(1rem, 5vw, 2.5rem))`. With Automatic.css that is ACSS's gutter, so nothing changes; without it, content keeps a margin to the screen edge. Change the class to set your own.
+- **Corners and motion.** Buttons, badges, option buttons and the search field round their corners with your site's `--radius` (`0.5rem` without it). The cart drawer and the product panels animate with `--woo-motion-duration` and `--woo-motion-easing`, and the animation is off when the visitor's system asks for reduced motion.
 - **With WP-CLI**, the same works from the command line: `wp etch starter install woo-cart --place` (without `--place` the components are added but not placed), `wp etch starter remove woo-cart` (`--force` when other content uses it) and `wp etch starter list` for what is installed.
 - **Existing styles win.** If your site already has a class with the same selector as a starter style, the starter uses your class and keeps its CSS.
 - **Your own design instead of a starter.** Everything the starters do is available as elements and dynamic data. Start from an empty page and use the elements from the element bar. See [Cart and checkout](./cart-and-checkout.md) and [Product pages](./product-pages.md).

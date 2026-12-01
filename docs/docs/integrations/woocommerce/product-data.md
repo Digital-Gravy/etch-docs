@@ -33,7 +33,7 @@ Prices are plain text in the shop's format, with currency and tax as the shop di
 | `add_to_cart_url`, `add_to_cart_text` | WooCommerce's add to cart link and button text |
 | `supports_ajax_add_to_cart` | WooCommerce's ajax add to cart button can add the product from a list: a simple product that can be bought and is in stock |
 | `weight`, `dimensions`, `shipping_class`, `tax_class` | Formatted with units |
-| `gallery_images`, `has_gallery` | Gallery images, each with `url`, `alt` and `sizes` |
+| `gallery_images`, `has_gallery` | Gallery images, see [Gallery images](#gallery-images) |
 | `attributes` | List of `{ name, slug, options: [{ name, slug }], visible, variation }` |
 | `variations` | For variable products: `{ id, sku, attributes, price, price_amount, is_on_sale, stock_status, is_in_stock, is_purchasable, image }` |
 | `upsell_ids`, `cross_sell_ids`, `related_ids` | Product IDs, with `has_upsells`, `has_cross_sells`, `has_related` |
@@ -90,7 +90,7 @@ A review form is your own markup. It posts to WordPress, which validates, stores
 
 ## Gallery images
 
-A product's gallery images (**Product gallery** in WooCommerce's product editor) are in `gallery_images` whenever WooCommerce is active: `this.gallery_images` on a product page, `item.gallery_images` in a loop over products. The main product image is not part of the list; it stays in `image`. A product without gallery images has an empty list.
+A product's gallery images (**Product gallery** in WooCommerce's product editor) are in `gallery_images` whenever WooCommerce is active: `this.gallery_images` on a product page, `item.gallery_images` in a loop over products. The main product image is not part of the list; it stays in `image`. A product without gallery images has an empty list. The same list is in the product's `woo` object as `this.woo.gallery_images`, next to `this.woo.has_gallery`.
 
 ```html
 {#loop this.gallery_images as picture}
@@ -115,12 +115,12 @@ These keys work on every page:
 
 | Key | Content |
 | --- | --- |
-| `woo.cart` | `items`, `count`, `is_empty`; `subtotal`, `discount_total`, `shipping_total`, `tax_total` and `total`, each also as a number (`*_amount`); `coupons` (`code`, `discount`, `remove_url`); `needs_shipping`, `shipping_rates` and `shipping_address`; `cross_sells` (product IDs); `url`; `nonce` for cart forms; `currency`, `currency_symbol` |
+| `woo.cart` | `items`, `count`, `is_empty`; `subtotal`, `discount_total`, `shipping_total`, `tax_total` and `total`, as numbers `subtotal_amount`, `discount_amount`, `shipping_amount`, `tax_amount` and `total_amount`; `coupons` (`code`, `discount`, `discount_amount`, `remove_url`); `needs_shipping`, `shipping_rates` and `shipping_address`; `cross_sells` (product IDs); `url`; `nonce` for cart forms; `currency`, `currency_symbol` |
 | `woo.shipping` | `countries` (the countries the store ships to, each with `code` and `name`), `states` (the states of the shopper's shipping country, if it has any), `calculator` (WooCommerce offers the shipping calculator on the cart) |
 | `woo.checkout.url` | Link to the checkout |
-| `woo.account` | `url`, `endpoint`, `is_dashboard`, `menu`, `is_logged_in`, and for customers `name` (first name, else display name), `orders` and `addresses` |
+| `woo.account` | `url`, `endpoint`, `is_dashboard`, `menu` (`endpoint`, `label`, `url`, `is_current`), `is_logged_in`, and for customers `name` (first name, else display name), `orders` (the latest five, newest first, each like `woo.order`) and `addresses` (`billing` and `shipping` as formatted HTML, `billing_edit_url`, `shipping_edit_url`) |
 | `woo.shop` | On shop, category, tag and search pages: `url`, `title`, `description`, `products` (cards like `related_products`, with `quick_add`), `total`, `has_one_product` (for `1 product`), `pages` (`number`, `url`, `is_current`), `previous_url`, `next_url`, `sorting` (`value`, `label`, `is_current`), `search` and `categories` (`name`, `url`, `count`, `is_current`); elsewhere `url` and empty lists |
-| `woo.order` | The current order on the thank-you page and in the account, following WooCommerce's access rules |
+| `woo.order` | The current order on the thank-you page and in the account, following WooCommerce's access rules: `id`, `number`, `status`, `status_label`, `date`; `subtotal`, `shipping` and `total` with `subtotal_amount`, `shipping_amount` and `total_amount`; `items` (`name`, `quantity`, `product_id`, `variation_id`, `total`, `total_amount`), `items_count`, `payment_method` (its title), `email` (billing email) and `url` (the order in the account) |
 
 Loop over the cart with `woo.cart.items`. Each item is one line:
 
@@ -131,12 +131,12 @@ Loop over the cart with `woo.cart.items`. Each item is one line:
 | `name`, `permalink`, `image` | Name, link and image (`url`, `alt`) |
 | `variation_label` | The chosen variation, such as `Color: Blue` |
 | `quantity`, `quantity_max` | Quantity; `quantity_max` is `1` for products sold individually |
-| `price`, `line_subtotal`, `line_total` | Unit price, line before and after discounts, each also as a number (`*_amount`) |
+| `price`, `line_subtotal`, `line_total` | Unit price, line before and after discounts, as numbers `price_amount`, `line_subtotal_amount` and `line_total_amount` |
 | `item_data` | Details plugins attach to the line, see below |
 | `remove_url` | WooCommerce's link that removes the line |
 | `woo` | The product's fields, as on a product page |
 
-`woo.cart.shipping_rates` lists one entry per shipping package, with `package_id`, `name` and `rates`. Each rate has `id`, `name`, `price` (`Free` without cost), `price_amount` and `selected`. `woo.cart.shipping_address` holds the `country`, `state`, `postcode` and `city` the rates are estimated for. See [Shipping](./cart-and-checkout.md#shipping).
+`woo.cart.shipping_rates` lists one entry per shipping package, with `package_id`, `name` and `rates`. Each rate has `id`, `method_id` (such as `flat_rate`), `name`, `price` (`Free` without cost), `price_amount` and `selected`. `woo.cart.shipping_address` holds the `country`, `state`, `postcode` and `city` the rates are estimated for. See [Shipping](./cart-and-checkout.md#shipping).
 
 Plugins attach details to a line, such as a booking date, an add-on choice, or Germanized's delivery time and unit price. They are in `item.item_data`, each with `key`, `value` and `slug` (the key as a class name). Show them with a loop:
 
@@ -158,7 +158,7 @@ A page that renders a filled cart is marked as not cacheable, as WooCommerce doe
 
 ## Product loops
 
-The **WooCommerce Products** loop type (`woo-products`) lists products. Every item carries `item.woo`. All arguments are optional; without any, the loop lists the catalog.
+The **Products** loop type in the **WooCommerce** group (`woo-products`) lists products. Every item carries `item.woo`. All arguments are optional; without any, the loop lists the catalog.
 
 | Argument | Meaning |
 | --- | --- |
@@ -172,6 +172,7 @@ The **WooCommerce Products** loop type (`woo-products`) lists products. Every it
 | `include`, `exclude` | Product IDs |
 | `relation` with `product_id` | `related`, `upsells`, `cross_sells` (without `product_id`: the cart's cross-sells) or `children` |
 | `include_in_cart` | With the cart's cross-sells: also list those the cart already holds, which WooCommerce leaves out. For order bumps, see [Cart and checkout](./cart-and-checkout.md#your-own-order-bump) |
+| `respect_visibility` | `true` (default) leaves out products whose catalog visibility hides them from the shop. `false` lists them too. "Hide out of stock items" applies either way, unless you set `stock_status` |
 
 Arguments take loop parameters, so one loop serves many places. A loop with `include: "$ids"` shows the products you pass in:
 

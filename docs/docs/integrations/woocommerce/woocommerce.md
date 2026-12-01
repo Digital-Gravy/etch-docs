@@ -5,12 +5,6 @@ sidebar_position: 1
 
 # WooCommerce
 
-:::note In development
-The WooCommerce integration is not part of a released Etch version yet. This page describes the current development state and may change before the release.
-
-One part already works in released Etch versions: every product carries its gallery images as `gallery_images` whenever WooCommerce is active. See [Gallery images](./product-data.md#gallery-images).
-:::
-
 Etch lets you design every page of a WooCommerce shop yourself: product pages, shop and category pages, the cart, the cart drawer, the checkout and the customer account. You write the layout and the styles. WooCommerce keeps doing the shop's work: its forms, prices, taxes, notices and payment, and the plugins that hook into them keep working.
 
 New to it? Start with [Get started with WooCommerce](./get-started.md). The integration has these parts:
@@ -41,7 +35,7 @@ The element bar offers these elements while WooCommerce is active. The command b
 | Element | In the HTML editor | What it does |
 | --- | --- | --- |
 | **WooCommerce Hook** | `<woo:hook name="…" />` | Runs one WooCommerce hook. See [Hook block](#hook-block). |
-| **Store Notices** | – | WooCommerce's notices, such as "added to your cart". See [Store notices](./cart-and-checkout.md#store-notices). |
+| **Store Notices** | `{@passthrough woocommerce/store-notices}` | WooCommerce's notices, such as "added to your cart". It is WooCommerce's own block, so the HTML editor shows it as a passthrough line you don't write by hand. See [Store notices](./cart-and-checkout.md#store-notices). |
 | **Cart Region** | `<woo:cart>…</woo:cart>` | Content that updates after every cart change, such as a cart drawer or a count. |
 | **Product Region** | `<woo:product>…</woo:product>` | Wraps WooCommerce's add to cart form on a product page. |
 | **Checkout** | `<woo:checkout>…</woo:checkout>` | WooCommerce's checkout form. Inserted with its four pieces inside. |
@@ -53,7 +47,7 @@ Starters are ready-made component families. Install one under **Settings → Woo
 
 - **Woo Header:** site name, product search, account link, cart button and cart drawer.
 - **Woo Shop:** product list of shop, category, tag and search pages.
-- **Woo Product:** single product page with gallery, WooCommerce's add to cart form, reviews and related products.
+- **Woo Product:** single product page with a sliding gallery and lightbox, WooCommerce's add to cart form with option buttons and a quantity stepper, description and reviews in panels that fold, and related products.
 - **Woo Cart:** cart page with an order bump, cart drawer and cart button.
 - **Woo Checkout:** WooCommerce's checkout in two columns: billing and shipping details, then order review and payment.
 - **Woo Account:** My account with menu, dashboard, orders and addresses.
@@ -66,7 +60,7 @@ The **WooCommerce Hook** element runs one WooCommerce hook where you place it, f
 
 It has three settings:
 
-- **Hook:** which hook to run. Only WooCommerce's template hooks for product, shop, cart, checkout, thank-you and account pages can be placed. Plugins can add their own hooks to that list with the `etch/woo/hooks` filter.
+- **Hook:** which hook to run. Only WooCommerce's template hooks for product, shop, cart, checkout, thank-you and account pages can be placed. Plugins can add their own hooks to that list with the `etch/woocommerce/hooks` filter.
 - **Output:** `All output` runs every callback. `Only extensions` leaves out WooCommerce's own callbacks, so the title, price and add to cart button do not appear twice next to your layout.
 - **Priority range (optional):** runs only the callbacks between two priorities. See below.
 
@@ -81,6 +75,8 @@ In the HTML editor:
 The block finds its product the way dynamic data does: the nearest loop item or `this` that is a product. On the thank-you page, `woocommerce_thankyou` without a priority range also prints the payment method's instructions, such as bank details, as WooCommerce's own template does.
 
 In the builder, the canvas shows what the hook prints for the preview post. When it prints nothing, a placeholder with the hook name marks its position. Scripts in the output do not run in the canvas.
+
+Like other elements, a hook block (and a checkout piece) can carry a script of its own, which runs on the frontend.
 
 The hooks of the checkout form fire by themselves inside the [Checkout](./cart-and-checkout.md#checkout) element. Placing one of them again with a hook block prints it twice.
 
@@ -144,6 +140,10 @@ Common WooCommerce priorities:
 ## Settings
 
 **Settings → WooCommerce** in the builder holds the [Starters](./get-started.md#install-the-starters) and one option.
+
+The integration itself is switched by the feature flag `ENABLE_WOOCOMMERCE_INTEGRATION`, on by default. See [The feature flag](./get-started.md#the-feature-flag).
+
+For theme and plugin developers, the PHP filter `etch/woocommerce/integration_enabled` receives the flag's value and has the last word on whether the integration runs while WooCommerce is active. Return `false` to keep it off on a site.
 
 ### Remove default WooCommerce styles
 

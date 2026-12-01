@@ -135,15 +135,31 @@ The event fires after every cart change on the page, including changes on the ca
 
 | Component | What it shows |
 | --- | --- |
-| **Woo Cart** | The cart page as one cart region: the empty state, or the lines, the order bump and the totals |
+| **Woo Cart** | The cart page as one cart region: **Woo Cart Empty**, or the lines, the order bump and the totals |
+| **Woo Cart Empty** | The empty cart: a heading, **Continue shopping** to the shop, a login link for guests (their saved cart waits in their account) and popular products |
 | **Woo Cart Lines** | The lines in WooCommerce's quantity form: image, name, variation, plugin details, price, quantity, line total and remove link. Used by the cart page and the drawer |
 | **Woo Cart Totals** | Subtotal, coupons with their remove links, discount, shipping, tax and total, the shipping form, the coupon form and the checkout link |
 | **Woo Cart Shipping** | The shipping rates and the address estimate |
 | **Woo Order Bump** | Extra products to add with one click. See [Order bump](#order-bump) |
-| **Woo Cart Drawer** | A popover with the lines, the total, the checkout link and a link to the cart |
+| **Woo Cart Drawer** | A popover that slides in from the side over a fading backdrop: the lines, and pinned at the bottom the total, the checkout link and a link to the cart. Empty, it links back to the shop |
 | **Woo Cart Button** | A header button with the item count that opens the drawer |
 
 Quantities update as soon as the shopper stops changing them, so the **Update cart** button shows only when JavaScript is off.
+
+**Woo Cart Empty** lists popular products with a third loop the starter adds, `wooCartEmptyPopular` (a `woo-products` loop ordered by `popularity`). Its **Products shown** property sets how many (default `4`, `0` hides the list); the other properties set its texts.
+
+The drawer slides in and out with `--woo-drawer-duration` and `--woo-drawer-easing`, which default to `--woo-motion-duration` (`0.35s`) and `--woo-motion-easing`; with reduced motion it doesn't animate. The starter's styles read these custom properties:
+
+| Custom property | What it sets |
+| --- | --- |
+| `--woo-cart-gap` | Space between the cart's parts |
+| `--woo-cart-border`, `--woo-cart-muted` | Lines, borders and secondary text |
+| `--woo-cart-surface`, `--woo-cart-drawer-bg` | Background surfaces and the drawer's background |
+| `--woo-cart-accent`, `--woo-cart-accent-text` | Buttons such as the checkout link |
+| `--woo-bump-border`, `--woo-bump-background`, `--woo-bump-muted` | The order bump's box and label |
+| `--woo-bump-active`, `--woo-bump-active-text` | The order bump's **Add** button |
+
+**Woo Header** reads `--woo-header-background`, `--woo-header-border`, `--woo-header-field`, `--woo-header-field-border` and `--woo-header-hover`.
 
 ## Order bump
 
@@ -164,7 +180,7 @@ The checkout has no order bump: its form cannot hold the bump's forms.
 
 Take the products from WooCommerce's cross-sells, so the shop owner picks them per product and the markup holds no IDs, names or prices.
 
-**1. Create the loop.** Add a loop of the type **WooCommerce Products** with the key `orderBumps` and these arguments:
+**1. Create the loop.** Add a loop of the type **Products** in the **WooCommerce** group with the key `orderBumps` and these arguments:
 
 ```json
 { "relation": "cross_sells", "per_page": 2 }

@@ -20,9 +20,12 @@ A WooCommerce shop has two kinds of screens: **pages** that exist once (cart, ch
 | Single product | template **Single Product** (`single-product`) | the same template |
 | Shop | template **Products Archive** (`archive-product`) | the same template |
 | Product category | template **Product Category Archive** (`taxonomy-product_cat`), or one per category such as `taxonomy-product_cat-wine` | the same template |
-| Product search | template **Product Search Results** | the same template |
+| Product tag | template **Product Tag Archive** (`taxonomy-product_tag`), or one per tag such as `taxonomy-product_tag-new` | the same template |
+| Product attribute | template **Product Attribute Archive** (`taxonomy-product_attribute`), shared by all attributes (`pa_…`) | the same template |
+| Product search | template **Product Search Results** (`product-search-results`) | the same template |
+| Coming soon | template **Coming Soon** (`coming-soon`), WooCommerce's page while the store is in coming soon mode | the same template |
 
-The templates are listed in the template hub under **WooCommerce**. Single product and shop archive are under **Products**.
+The templates are listed in the template hub under **WooCommerce**. Single product and shop archive are under **Products**. WooCommerce and the Site Editor show some of them under other titles, such as **Product Catalog** for `archive-product` or **Products by Category** for `taxonomy-product_cat`; the slug is what counts.
 
 ## Cart and checkout
 
@@ -58,7 +61,7 @@ The template stays the frame around it.
 
 ## Shop, categories and search
 
-**Woo Shop** (Settings → WooCommerce → Starters) puts one product list into the **Product Catalog**, **Products by Category**, **Products by Tag** and **Product Search Results** templates. Each saved template is kept and comes back when you remove the starter.
+**Woo Shop** (Settings → WooCommerce → Starters) puts one product list into the shop (`archive-product`), product category (`taxonomy-product_cat`), product tag (`taxonomy-product_tag`) and product search (`product-search-results`) templates, directly inside the template's `main` and section: **Woo Shop** is an Etch container itself. Each saved template is kept and comes back when you remove the starter.
 
 | Component | What it shows |
 | --- | --- |
@@ -68,6 +71,10 @@ The template stays the frame around it.
 | **Woo Shop Pagination** | Previous, page numbers and next (`woo.shop.pages`) |
 
 The products are the page's own, so WooCommerce's sorting, filters, paging and the shop's products per page apply.
+
+The starter's styles read the custom properties `--woo-shop-gap`, `--woo-shop-border`, `--woo-shop-field-border`, `--woo-shop-surface`, `--woo-shop-hover`, `--woo-shop-muted`, `--woo-shop-accent` and `--woo-shop-accent-text`.
+
+To list the page's products with a loop of your own, use the `woo-products` loop with `mode: inherit`, or a [Main Query](../../loops/main-query.md) loop. A Main Query loop keeps WooCommerce's sorting by price, popularity and rating only while it follows the page's query; see [Main Query Loops](../../loops/main-query.md).
 
 ![A category page from Woo Shop: the current category is marked in the list, simple products have Add to cart, variable ones Select options](img/woo-category.webp)
 
