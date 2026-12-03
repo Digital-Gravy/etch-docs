@@ -10,9 +10,11 @@ This page walks through setting up a shop with Etch: what you need, what Etch do
 ## Requirements
 
 - Etch and the Etch theme (or a child theme of it).
-- WooCommerce, with its setup finished so that the Shop, Cart, Checkout and My account pages exist (WooCommerce → Settings → Advanced lists them).
+- WordPress 6.5 or newer.
+- WooCommerce 9.0 or newer, with its setup finished so that the Shop, Cart, Checkout and My account pages exist (WooCommerce → Settings → Advanced lists them).
+- To install and remove starters: an Etch plan that includes WooCommerce. Every plan except Freelancer does. On other plans, existing WooCommerce pages and templates keep working and stay editable.
 
-There is nothing to switch on. The integration starts as soon as both Etch and WooCommerce are active.
+There is nothing to switch on. The integration starts as soon as both Etch and WooCommerce are active. To switch it off, turn off **WooCommerce Integration** under **Settings → Experimental** in the builder.
 
 ## What happens when WooCommerce is active
 
@@ -32,7 +34,7 @@ The template hub lists the templates the theme and WooCommerce provide. When you
 
 ## Install the starters
 
-The six starters are complete, working designs built from regions, dynamic data and WooCommerce's own forms. They are never installed automatically, and Etch never removes WooCommerce's blocks or shortcodes by itself: you install the starters when you want them, and after that they are your own components.
+The seven starters are complete, working designs built from regions, dynamic data and WooCommerce's own forms. They are never installed automatically, and Etch never removes WooCommerce's blocks or shortcodes by itself: you install the starters when you want them, and after that they are your own components.
 
 Install them under **Settings → WooCommerce → Starters** in the builder. Each starter has an **Install** button. A starter that belongs on a page or template is placed there when you install it. The page's or template's previous content is kept, and **Remove** puts it back. Installing saves your unsaved changes and then reloads the builder, so it knows the new components and styles.
 
@@ -58,7 +60,7 @@ The Etch checkout is WooCommerce's classic checkout. Payment methods and checkou
 
 ### 3. Install the account
 
-Click **Install** next to **Woo Account**. This adds **Woo Account**, **Woo Account Nav** and **Woo Account Dashboard** and puts **Woo Account** on the My account page, framed like the cart. Customers get a menu of the account pages and a dashboard with their latest orders and addresses; the other account pages and the login for guests stay WooCommerce's, styled by the starter. See [My account](./account.md).
+Click **Install** next to **Woo Account**. This adds **Woo Account**, **Woo Account Nav** and **Woo Account Dashboard** and puts **Woo Account** on the My account page, framed like the cart. Customers get a menu of the account pages and a dashboard with their latest orders and addresses; a single order shows like the order confirmation; the other account pages and the login for guests stay WooCommerce's, styled by the starter. Woo Account needs **Woo Order Confirmation**, so it installs that too when it is missing. See [My account](./account.md).
 
 ![The My account dashboard from Woo Account: account menu, recent orders and addresses](img/woo-account.webp)
 
@@ -80,11 +82,16 @@ A header has no fixed place, so put **Woo Header** at the top of your templates 
 
 ![Woo Header: site name, product search, account link and cart button with the item count](img/woo-header.webp)
 
-### 7. Check the result
+### 7. Install the order confirmation
+
+Click **Install** next to **Woo Order Confirmation**. It adds **Woo Order Confirmation**, **Woo Order Items** and **Woo Order Customer** and puts **Woo Order Confirmation** into the **Order Confirmation** template: a clear confirmation with the email it went to (or a failed payment with a **Pay** link), order number, date, total and payment method, the payment method's instructions such as bank details, the order's lines and totals, and the addresses. See [Order confirmation](./shop-pages.md#order-confirmation).
+
+### 8. Check the result
 
 - Add a product to the cart from a product page and from a shop card: the count in the header and the cart drawer update without a reload.
 - Change a quantity, apply a coupon and remove a line on the cart page.
 - Open the checkout: your payment methods and the fields plugins add (legal checkboxes, newsletter opt-ins) are there. Place a test order.
+- After the test order, the order confirmation shows its number, lines and addresses.
 
 The starters work on phones too: the header puts the search on its own row, the categories wrap and the cart drawer takes the full width.
 

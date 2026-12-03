@@ -5,12 +5,6 @@ sidebar_position: 1
 
 # WooCommerce
 
-:::note In development
-The WooCommerce integration is not part of a released Etch version yet. This page describes the current development state and may change before the release.
-
-One part already works in released Etch versions: every product carries its gallery images as `gallery_images` whenever WooCommerce is active. See [Gallery images](./product-data.md#gallery-images).
-:::
-
 Etch lets you design every page of a WooCommerce shop yourself: product pages, shop and category pages, the cart, the cart drawer, the checkout and the customer account. You write the layout and the styles. WooCommerce keeps doing the shop's work: its forms, prices, taxes, notices and payment, and the plugins that hook into them keep working.
 
 New to it? Start with [Get started with WooCommerce](./get-started.md). The integration has these parts:
@@ -57,6 +51,7 @@ Starters are ready-made component families. Install one under **Settings → Woo
 - **Woo Cart:** cart page with an order bump, cart drawer and cart button.
 - **Woo Checkout:** WooCommerce's checkout in two columns: billing and shipping details, then order review and payment.
 - **Woo Account:** My account with menu, dashboard, orders and addresses.
+- **Woo Order Confirmation:** the page after checkout, with the order's status, lines, totals, addresses and the payment method's instructions.
 
 See [Get started with WooCommerce](./get-started.md#install-the-starters).
 
@@ -156,3 +151,9 @@ Off by default. When on, WooCommerce's own stylesheets stay out of the frontend:
 Turn it on when your templates style the shop themselves, so the browser loads less CSS and WooCommerce's rules no longer compete with yours. Everything WooCommerce still renders then needs your styles: output of a hook block, the add to cart form, the checkout's fields, the account forms, notices, and WooCommerce's own Cart or Checkout block if you use one. The Starters bring styles for the WooCommerce markup they contain. Styles of other plugins stay, even when they style WooCommerce's elements.
 
 Check the cart, checkout, account and a product page after turning it on.
+
+## Page caching
+
+A page cache works with the integration. A page whose cart regions show an empty cart is the same for every visitor without items, so it can be cached. As soon as a visitor's cart holds items, Etch marks the page as not cacheable, the way WooCommerce does for its cart and checkout pages, because the header's count and the cart drawer show that visitor's cart.
+
+Page caches with WooCommerce support (LiteSpeed Cache, WP Rocket and others) already skip the cache for visitors with WooCommerce's cart cookie (`woocommerce_items_in_cart`). Keep that option on. Edge side includes (ESI) for the cart are not needed.

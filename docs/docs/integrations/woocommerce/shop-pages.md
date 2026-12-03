@@ -79,6 +79,8 @@ The sorting is WooCommerce's own sorting form: a GET form with the class `woocom
 
 The order confirmation is not a page. WooCommerce shows it at the end of the checkout URL (`/checkout/order-received/…`), so its content lives in the template **Order Confirmation**. Etch's version shows WooCommerce's order confirmation blocks (status, summary, totals, downloads and addresses) inside an Etch section. To design it yourself, read the order from `woo.order`, and place a hook block on `woocommerce_thankyou` for the payment method's instructions, such as bank details.
 
+The **Woo Order Confirmation** starter (Settings → WooCommerce → Starters) does this for you and puts its component into the Order Confirmation template. **Remove** puts the previous template back.
+
 ## Pages with their own frame
 
 Any page can get a different frame. Create a custom template (for example "Legal" with a side navigation, or "Focus" without header and footer) and choose it in the page settings. The content stays in the page.
