@@ -147,12 +147,36 @@ You would never write `{#if props.rating >= "2"}` because "greater or equal" is 
 
 That's a critical distinction that many beginners get wrong.
 
+## Showing a Default Value
+
+A common pattern is a pair of conditions that shows a value when it exists and a default text when it doesn't:
+
+```html
+{#if item.subtitle}
+  <p>{item.subtitle}</p>
+{/if}
+{#if !item.subtitle}
+  <p>No subtitle</p>
+{/if}
+```
+
+When only the value changes and the markup stays the same, a [fallback](/dynamic-data/fallback-values) does this in one expression:
+
+```html
+<p>{item.subtitle || "No subtitle"}</p>
+```
+
+Fallbacks also work inside attributes, where `{#if}` can't go, for example `alt="{item.image.alt || item.title}"`.
+
+Keep the condition when the markup itself should change, for example to leave out an empty `<p>` or to show a different element when the value is missing.
+
 ## Best Practices
 
 1. **Use strict comparisons (`===`, `!==`) by default** to avoid unexpected behavior
 2. **Always use quotes around text values** and never around numbers or booleans
 3. **Use mathematical operators (`>=`, `<=`, `>`, `<`) for numerical ranges**
-4. **For more complex conditions**, refer to the [Advanced Conditions](/conditional-logic/advanced-conditions) guide
+4. **Use a [fallback](/dynamic-data/fallback-values) instead of an `if`/`if not` pair** when only a value needs a default
+5. **For more complex conditions**, refer to the [Advanced Conditions](/conditional-logic/advanced-conditions) guide
 
 :::tip
 When using `{#if}` statements, remember they are block-level conditions that wrap elements. If you need an inline conditional (for example, inside an attribute value like a `class`), use [Comparison Modifiers](/dynamic-data/dynamic-data-modifiers/comparison-modifiers) instead.

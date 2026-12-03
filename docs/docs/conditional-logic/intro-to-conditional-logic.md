@@ -40,6 +40,8 @@ Show content only when it exists:
 - Display "Read More" button only when there's an excerpt
 - Show category tags only when categories are assigned
 
+When the only goal is a default text for a missing value, such as "Untitled" for an empty title, a [fallback value](/dynamic-data/fallback-values) like `{item.title || "Untitled"}` replaces the condition.
+
 ### 2. **User Authentication States**
 Adapt content based on user login status:
 - Show login/logout links based on logged in status
