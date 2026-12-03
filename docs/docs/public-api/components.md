@@ -69,6 +69,15 @@ await etch.components.updateAsync(id, {
 await etch.components.deleteAsync(id);
 ```
 
+### Component keys
+
+The key is how a component is written in the HTML editor (`<Card />`), so every key is PascalCase and belongs to one component:
+
+- `createAsync` derives the key from the name and adds a number when another component already has it (`Card`, then `Card1`).
+- `updateAsync` converts a new `key` to PascalCase. It rejects with `INVALID_ARGUMENT` when the key has no valid PascalCase form, and also rejects when another component already has the key.
+
+An update that leaves the key unchanged always saves, even for a component whose key breaks these rules, such as a duplicate from an older Etch version.
+
 ## Component properties
 
 A component's `properties` are a discriminated union keyed by `type.primitive` (and an optional `type.specialized`). Every property shares this base:
