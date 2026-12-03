@@ -78,7 +78,7 @@ A loop argument such as `mainQuery($count: 6)`, or a preset argument you edited 
 
 Pagination links still count WooCommerce's pages. With fewer products per page than WooCommerce, the last products can't be reached, because pages past WooCommerce's last one return a 404. With more, the last pages are linked but empty.
 
-Before Etch 1.8.4, the Main Query loop always ran its own query with the preset's arguments: it showed 10 products, newest first, ignored WooCommerce's products per page and sorting, and repeated the first page on `/page/2/`.
+Before Etch 1.9.0, the Main Query loop always ran its own query with the preset's arguments: it showed 10 products, newest first, ignored WooCommerce's products per page and sorting, and repeated the first page on `/page/2/`.
 
 ## Using a Main Query loop in markup
 

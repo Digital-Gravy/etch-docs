@@ -64,7 +64,7 @@ Plugins such as Germanized print their notes (incl. VAT, shipping costs, unit pr
 
 | Component | What it shows |
 | --- | --- |
-| **Woo Product** | The page: WooCommerce's notices, then the gallery and the summary (title, **In stock** when the product is in stock, rating, buy box, a shipping note, SKU) inside a product region, then the description and reviews as panels that fold, and related products (`this.woo.related_products`) in four columns, two on phones |
+| **Woo Product** | The page: WooCommerce's breadcrumb (`woocommerce_before_main_content`, priority 20) and notices, then the gallery and the summary (title, **In stock** when the product is in stock, rating, buy box, a shipping note, SKU) inside a product region, then the description and reviews as panels that fold, and related products (`this.woo.related_products`) in four columns, two on phones |
 | **Woo Product Gallery** | The product image and the gallery images as slides that snap, so phones swipe through them. Thumbnails pick a slide, a mouse zooms into the image, and a click opens it large in a dialog with previous and next. It carries the classes WooCommerce's script needs to show a variation's image in the first slide |
 | **Woo Product Form** | The buy box: price, the short description and WooCommerce's add to cart form. A variation choice with up to 12 options shows as buttons, and minus and plus step the quantity |
 | **Woo Product Reviews** | Approved reviews, and the review form behind **Write a review**. See [Reviews](./product-data.md#reviews) |
@@ -86,12 +86,13 @@ The starter's styles cover WooCommerce's form, including the variation choices a
 | `--woo-product-gap` | `3rem` | Space between gallery and summary |
 | `--woo-product-border`, `--woo-product-field-border` | `#e5e5e5`, `#8c8c8c` | Lines, and the borders of fields and option buttons |
 | `--woo-product-surface`, `--woo-product-swatch-bg` | `#f3f3f3`, `#fff` | Background surfaces, and the background of the option buttons |
-| `--woo-product-muted`, `--woo-product-in-stock` | `#666`, `#166534` | Secondary text and the **In stock** line |
+| `--woo-product-muted`, `--woo-product-in-stock` | `#666`, `#166534` | Secondary text, and the dot of the **In stock** line |
+| `--woo-product-breadcrumb-gap` | `1rem` | Space between the breadcrumb and the gallery and summary |
 | `--woo-product-accent`, `--woo-product-accent-text` | `#111`, `#fff` | The add to cart button and the chosen option |
 | `--woo-product-inactive-bg`, `--woo-product-inactive-text`, `--woo-product-inactive-opacity` | `#e5e5e5`, `#404040`, `1` | The add to cart button while no variation is chosen. WooCommerce dims it to half opacity; the starter keeps it readable |
 | `--woo-accordion-duration`, `--woo-accordion-easing` | `--woo-motion-duration` (`0.35s`), `--woo-motion-easing` | How the panels open and close |
 
-Corners follow your site's `--radius`.
+Corners are fixed values in the starter's styles, such as `0.5rem`. The starter reads no framework's custom properties; set the ones above to your framework's tokens to match it.
 
 ## Good to know
 

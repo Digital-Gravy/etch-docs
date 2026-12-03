@@ -30,6 +30,8 @@ WooCommerce's cart forms and links inside a cart or product region (quantity, re
 
 A changed quantity sends itself once the shopper stops typing, so an Update button is only needed without JavaScript. Without JavaScript, every form and link still works, with a page reload.
 
+A cart link outside a region, such as an **Undo** link in a drawer's status line, runs in the background too when it carries the attribute `data-etch-woo-cart-link`. This works for WooCommerce's cart links: removing a line (`remove_item`), undoing that (`undo_item`) and removing a coupon (`remove_coupon`).
+
 ### Rules for regions
 
 - **Live values belong inside a region.** Only the content is swapped. The region element itself stays, with its attributes as first rendered, so a drawer that is the region stays open.
@@ -137,14 +139,14 @@ The event fires after every cart change on the page, including changes on the ca
 | --- | --- |
 | **Woo Cart** | The cart page as one cart region: **Woo Cart Empty**, or the lines, the order bump and the totals |
 | **Woo Cart Empty** | The empty cart: a heading, **Continue shopping** to the shop, a login link for guests (their saved cart waits in their account) and popular products |
-| **Woo Cart Lines** | The lines in WooCommerce's quantity form: image, name, variation, plugin details, price, quantity, line total and remove link. Used by the cart page and the drawer |
+| **Woo Cart Lines** | The lines in WooCommerce's quantity form: image, name, variation, plugin details, price, a quantity field with minus and plus, line total and remove link. Used by the cart page and the drawer |
 | **Woo Cart Totals** | Subtotal, coupons with their remove links, discount, shipping, tax and total, the shipping form, the coupon form and the checkout link |
 | **Woo Cart Shipping** | The shipping rates and the address estimate |
 | **Woo Order Bump** | Extra products to add with one click. See [Order bump](#order-bump) |
-| **Woo Cart Drawer** | A popover that slides in from the side over a fading backdrop: the lines, and pinned at the bottom the total, the checkout link and a link to the cart. Empty, it links back to the shop |
+| **Woo Cart Drawer** | A popover that slides in from the side over a fading backdrop: the lines, and pinned at the bottom the total, the checkout link and a link to the cart. After **Remove** it names the product that left and offers **Undo**. Empty, it links back to the shop |
 | **Woo Cart Button** | A header button with the item count that opens the drawer |
 
-Quantities update as soon as the shopper stops changing them, so the **Update cart** button shows only when JavaScript is off.
+Quantities update as soon as the shopper stops changing them, so the **Update cart** button shows only when JavaScript is off. Minus stops at one; the **Remove** link takes a line out. The drawer's removal message and **Undo** label are properties of **Woo Cart Drawer** (**Removed text**, **Undo label**).
 
 **Woo Cart Empty** lists popular products with a third loop the starter adds, `wooCartEmptyPopular` (a `woo-products` loop ordered by `popularity`). Its **Products shown** property sets how many (default `4`, `0` hides the list); the other properties set its texts.
 
@@ -275,7 +277,7 @@ The starter's styles cover WooCommerce's fields, the order table and the payment
 
 WooCommerce's notices ("added to your cart", "out of stock", coupon and shipping messages) come from the **Store Notices** element or from WooCommerce's notice hooks. Printing a notice clears it: WooCommerce keeps a notice until a page prints it.
 
-- **Etch's Cart, Checkout and Order Confirmation templates** print the notices above the page content. On the cart template they sit in a cart region, so "Cart updated" and the **Undo** link follow background cart actions. See [Shop pages and templates](./shop-pages.md).
+- **Etch's Cart, Checkout and Order Confirmation templates** print the notices above the page content. On the cart and checkout templates they sit in a section and container with the side gutter; on the cart template inside a cart region, so "Cart updated" and the **Undo** link follow background cart actions. See [Shop pages and templates](./shop-pages.md).
 - **The Checkout element** prints WooCommerce's checkout notices above the form.
 - **The starters** print them through hook blocks: Woo Product on `woocommerce_before_single_product` inside a cart region, Woo Shop on `woocommerce_before_shop_loop` (priority 10) and Woo Account on `woocommerce_account_content` (priority 5).
 - **Your own pages** need them too, for example a product page you build yourself. Add **Store Notices**, or a hook block on WooCommerce's notice hook, where shoppers should see them. Put it inside a cart region when the notices should update after background cart actions.

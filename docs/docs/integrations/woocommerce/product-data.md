@@ -118,9 +118,10 @@ These keys work on every page:
 | `woo.cart` | `items`, `count`, `is_empty`; `subtotal`, `discount_total`, `shipping_total`, `tax_total` and `total`, as numbers `subtotal_amount`, `discount_amount`, `shipping_amount`, `tax_amount` and `total_amount`; `coupons` (`code`, `discount`, `discount_amount`, `remove_url`); `needs_shipping`, `shipping_rates` and `shipping_address`; `cross_sells` (product IDs); `url`; `nonce` for cart forms; `currency`, `currency_symbol` |
 | `woo.shipping` | `countries` (the countries the store ships to, each with `code` and `name`), `states` (the states of the shopper's shipping country, if it has any), `calculator` (WooCommerce offers the shipping calculator on the cart) |
 | `woo.checkout.url` | Link to the checkout |
-| `woo.account` | `url`, `endpoint`, `is_dashboard`, `menu` (`endpoint`, `label`, `url`, `is_current`), `is_logged_in`, and for customers `name` (first name, else display name), `orders` (the latest five, newest first, each like `woo.order`) and `addresses` (`billing` and `shipping` as formatted HTML, `billing_edit_url`, `shipping_edit_url`) |
+| `woo.account` | `url`, `orders_url` (the account's order list), `endpoint`, `is_dashboard`, `is_view_order` (a single order is shown), `menu` (`endpoint`, `label`, `url`, `is_current`), `is_logged_in`, and for customers `name` (first name, else display name), `orders` (the latest five, newest first, each like `woo.order`) and `addresses` (`billing` and `shipping` as formatted HTML, `billing_edit_url`, `shipping_edit_url`) |
 | `woo.shop` | On shop, category, tag and search pages: `url`, `title`, `description`, `products` (cards like `related_products`, with `quick_add`), `total`, `has_one_product` (for `1 product`), `pages` (`number`, `url`, `is_current`), `previous_url`, `next_url`, `sorting` (`value`, `label`, `is_current`), `search` and `categories` (`name`, `url`, `count`, `is_current`); elsewhere `url` and empty lists |
-| `woo.order` | The current order on the thank-you page and in the account, following WooCommerce's access rules: `id`, `number`, `status`, `status_label`, `date`; `subtotal`, `shipping` and `total` with `subtotal_amount`, `shipping_amount` and `total_amount`; `items` (`name`, `quantity`, `product_id`, `variation_id`, `total`, `total_amount`), `items_count`, `payment_method` (its title), `email` (billing email) and `url` (the order in the account) |
+| `woo.order` | The order on the order confirmation and on the account's order view, or nothing when the visitor may not see it. See [Orders](#orders) |
+| `woo.order_check` | On the order confirmation, when WooCommerce asks a returning guest for the order's email first. See [Orders](#orders) |
 
 Loop over the cart with `woo.cart.items`. Each item is one line:
 
@@ -155,6 +156,67 @@ Germanized's values already contain their label ("Delivery time: 2–3 days"), s
 Germanized's lines under the totals of WooCommerce's classic cart are table rows for that table, so the Woo Cart starter leaves them out: the tax shows in its own row (`woo.cart.tax_total`). A shop that sells second-hand goods under differential taxation adds that notice as text.
 
 A page that renders a filled cart is marked as not cacheable, as WooCommerce does for its cart and checkout.
+
+## Orders
+
+`woo.order` holds the order the page shows, with WooCommerce's access rules:
+
+- On the order confirmation (`/checkout/order-received/…`), the order key in the URL must match. A customer's order shows only to that customer when logged in. A guest order shows right after checkout; later, WooCommerce first asks the visitor for the order's billing email (see `woo.order_check` below).
+- On the account's order view (`/my-account/view-order/…`), the logged-in owner sees the order.
+
+Everywhere else, and for a visitor who may not see the order, `woo.order` is empty, so `{#if woo.order}` decides what to show. The entries of `woo.account.orders` have the same fields.
+
+| Field | Content |
+| --- | --- |
+| `id`, `number`, `date` | Order ID, the order number as WooCommerce shows it, and the date in the shop's date format |
+| `status`, `status_label` | WooCommerce's status (`processing`, `completed`, …) and its name |
+| `is_failed`, `needs_payment`, `pay_url` | The payment failed; payment is still due; WooCommerce's link to pay the order |
+| `subtotal`, `shipping`, `total` | Formatted, with the numbers `subtotal_amount`, `shipping_amount` and `total_amount` |
+| `totals` | WooCommerce's totals rows (subtotal, discount, shipping, fees, taxes, refunds, total), each with `key`, `label` and `value`, without the payment method |
+| `items`, `items_count` | The product lines, see below, and the number of items |
+| `payment_method` | The payment method's title |
+| `email`, `first_name` | The billing email and first name |
+| `addresses` | Billing, then shipping when the order ships to a different address: `address_type` (`billing` or `shipping`), `is_billing`, `is_shipping` and `lines` (each with `text`) |
+| `billing_lines`, `shipping_lines`, `has_shipping_address` | The same addresses as lines of text, and whether there is a shipping address |
+| `customer_note` | The note the customer left at checkout |
+| `updates` | The shop's notes to the customer, oldest first, each with `date` and `text` |
+| `url`, `can_view` | The order in the account, and whether the visitor is the logged-in customer who may open it there |
+
+Each line in `woo.order.items` has `item_id`, `name`, `quantity`, `product_id`, `variation_id`, `total` and `total_amount`, `image` (as on products), `meta` (the variation and what extensions attach, as one line of text, such as `Color: Blue, Size: M`) and `quantity_note` (what extensions add next to the quantity, such as Germanized's labels).
+
+```html
+{#if woo.order}
+  <h1>Order {woo.order.number}</h1>
+  {#loop woo.order.items as line}
+    <p>{line.quantity} × {line.name} – {line.total}</p>
+  {/loop}
+  {#loop woo.order.totals as row}
+    <p>{row.label}: {row.value}</p>
+  {/loop}
+  {#if woo.order.needs_payment}
+    <a href="{woo.order.pay_url}">Pay now</a>
+  {/if}
+{/if}
+```
+
+Hook blocks for WooCommerce's order hooks run with the same order, and inside these loops with the line or the address. See [Hook block](./woocommerce.md#hook-block).
+
+### The email check
+
+When WooCommerce wants a returning guest to confirm the order's email, `woo.order` is empty and `woo.order_check` holds what the form needs: `nonce`, `is_wrong` (the email entered last did not match) and `login_url`. Otherwise `woo.order_check` is empty. The form posts to the same page:
+
+```html
+{#if woo.order_check}
+  <form method="post">
+    <input type="hidden" name="check_submission" value="{woo.order_check.nonce}" />
+    {#if woo.order_check.is_wrong}<p role="alert">That email address does not match this order.</p>{/if}
+    <label for="order-email">Email address</label>
+    <input type="email" id="order-email" name="email" autocomplete="email" required />
+    <button type="submit" name="verify" value="1">Show my order</button>
+  </form>
+  <a href="{woo.order_check.login_url}">Or log in to your account</a>
+{/if}
+```
 
 ## Product loops
 
