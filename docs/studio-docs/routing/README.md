@@ -221,12 +221,25 @@ means no route serves it.
   You don't need to revisit the Routes Manager when you add content: a new
   employee gets their page as soon as you deploy.
 
-## `this.slug` and `this.isHomepage`
+## A page's address: `getPath()` and `isHomepage()`
 
-A record's `slug` is **read from its static routes**, not typed in: it's a
-canonical path without the surrounding slashes. If more than one static route
+To link to a page or check for the homepage, use the
+[`getPath()` and `isHomepage()`](../dynamic-data/expression-functions.mdx#getpath)
+expression functions. They read the paths the routes publish, static and
+dynamic routes alike: `{getPath(post.id)}` links a post, `{getPath()}` is the
+page being written, and `{isHomepage()}` is `true` on the site root.
+
+Because the routes decide a page's address, a route's name can't use
+`getPath()` or `isHomepage()`. Use `{this.title.toSlug()}` or another field
+instead.
+
+### `this.slug` and `this.isHomepage` (deprecated)
+
+Records still carry `slug` and `isHomepage`, **read from their static routes**:
+a canonical path without the surrounding slashes. If more than one static route
 serves the record, Studio chooses the shortest path, breaking ties
-alphabetically.
+alphabetically. Prefer `getPath()` and `isHomepage()`, which also cover dynamic
+routes.
 
 | Published at   | `slug`       | `isHomepage` |
 | -------------- | ------------ | ------------ |
@@ -235,14 +248,6 @@ alphabetically.
 | `/docs/intro/` | `docs/intro` | `false`      |
 | nowhere        | absent       | `false`      |
 
-Use the routes to determine a page's address. A record may be served at more
-than one URL, and its `slug` does not describe every route.
-
-Because the routes decide `slug` and `isHomepage`, a route's name can't use
-either of them. Use `{this.title.toSlug()}` or another field instead.
-
-:::caution Known limitation
-A record served **only** by a dynamic route has no `slug` yet, even though it
-has a published address. Link to it by building the same expression the route
-uses, for example `/team/{member.title.toSlug()}/`.
-:::
+A record served **only** by a dynamic route has no `slug`, even though it has
+a published address; `getPath()` gives it. A route's name can't use `slug` or
+`isHomepage` either.

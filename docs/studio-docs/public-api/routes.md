@@ -55,7 +55,7 @@ A route's URL is its ancestors' segments joined by `/`. What a segment is depend
 | `(marketing)` | `group` | Nests routes without adding to the URL. Serves nothing itself. |
 | `{this.title.toSlug()}` | `dynamic` | Resolved once per record it serves, from that record's fields. Serves any mix of records, whole content types and data sources. |
 
-A dynamic segment can use the full [dynamic data](../dynamic-data/dynamic-data-intro.md) syntax, except `this.slug` and `this.isHomepage`: the routes decide those.
+A dynamic segment can use the full [dynamic data](../dynamic-data/dynamic-data-intro.md) syntax, except `getPath()`, `isHomepage()`, `this.slug` and `this.isHomepage`: the routes decide those.
 
 ## Types
 

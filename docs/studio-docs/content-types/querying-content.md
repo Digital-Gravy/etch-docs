@@ -27,7 +27,7 @@ Whatever it returns becomes the value of `data('key')`, ready to loop:
   <article>
     <h2>{course.title}</h2>
     <p>{course.fields.level}</p>
-    <a href="/{course.slug}">Read more</a>
+    <a href="{getPath(course.id)}">Read more</a>
   </article>
 {/loop}
 ```

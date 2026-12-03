@@ -90,6 +90,30 @@ Since expression functions return normal values, you can chain modifiers onto th
         <code>&#123;lorem(3)&#125;</code> → <code>Lorem ipsum dolor.</code>
       </td>
     </tr>
+    <tr>
+      <td>
+        <code>getPath()</code>
+      </td>
+      <td>
+        Returns the URL path the routes publish a page at.
+        <a href="#getpath">More Details</a>
+      </td>
+      <td>
+        <code>&#123;getPath(post.id)&#125;</code> → <code>/blog/hello/</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>isHomepage()</code>
+      </td>
+      <td>
+        Returns whether a page is published at the site root.
+        <a href="#ishomepage">More Details</a>
+      </td>
+      <td>
+        <code>&#123;isHomepage()&#125;</code> → <code>true</code>
+      </td>
+    </tr>
   </tbody>
 </table>
 
@@ -223,6 +247,58 @@ The returned text always ends with a period. If `count` exceeds the length of th
   <h3>{lorem(4)}</h3>
   <p>{lorem(30)}</p>
 </article>
+```
+
+---
+
+### `getPath()`
+
+**Returns:** string, or nothing
+
+Returns the path the [routes](../routing/README.md) publish a page at, the way the deployed site serves it: `/about/`, `/blog/hello/`, or `/` for the homepage. Static and dynamic routes alike.
+
+| Signature     | Result                                                                                         |
+| ------------- | ---------------------------------------------------------------------------------------------- |
+| `getPath()`   | The path of the page being written, including a page a data source serves.                     |
+| `getPath(id)` | The path of the content record with that id. Empty when no route publishes it.                 |
+
+A record published at more than one path returns its shortest, skipping paths whose route redirects. In a route's SEO fields, `getPath()` is the path of each page, so one canonical pattern fits every page of a dynamic route.
+
+`id` is a content record's id: `this.id`, the `id` of an item from `queryContent()` or of a related record, or a link `queryContent()` kept as an id (`relationDepth: 0`). A data source value inside a loop has no path.
+
+#### Examples
+
+- `{getPath()}` on the About page → `"/about/"`
+- `{getPath(post.id)}` → `"/blog/hello/"`
+- `{getPath(this.fields.author.id)}` for a related record → `"/team/ada/"`
+
+#### Example use case: Link every post in a loop
+
+```html
+{#loop data('posts') as post}
+  <a href="{getPath(post.id)}">{post.title}</a>
+{/loop}
+```
+
+---
+
+### `isHomepage()`
+
+**Returns:** boolean
+
+Returns `true` when a page is published at the site root, `/`.
+
+| Signature        | Result                                        |
+| ---------------- | --------------------------------------------- |
+| `isHomepage()`   | Whether the page being written is the root.   |
+| `isHomepage(id)` | Whether the content record with that id is.   |
+
+#### Example use case: Show a block on the homepage only
+
+```html
+{#if isHomepage()}
+  <section class="hero">…</section>
+{/if}
 ```
 
 ---
