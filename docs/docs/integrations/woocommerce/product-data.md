@@ -130,8 +130,8 @@ Loop over the cart with `woo.cart.items`. Each item is one line:
 | `key` | The line's key, for the quantity field `cart[{item.key}][qty]` |
 | `product_id`, `variation_id` | The product, and the variation or `0` |
 | `name`, `permalink`, `image` | Name, link and image (`url`, `alt`) |
-| `variation_label` | The chosen variation, such as `Color: Blue` |
-| `quantity`, `quantity_max` | Quantity; `quantity_max` is `1` for products sold individually |
+| `variation_label` | The chosen attributes the name doesn't already show, such as `Color: Blue`. WooCommerce usually puts the attributes of a variation with one or two attributes into its name (`T-shirt - Blue, M`), so the label is then empty |
+| `quantity`, `quantity_max` | Quantity, a decimal such as `1.5` when a plugin sells by fractions; `quantity_max` is `1` for products sold individually |
 | `price`, `line_subtotal`, `line_total` | Unit price, line before and after discounts, as numbers `price_amount`, `line_subtotal_amount` and `line_total_amount` |
 | `item_data` | Details plugins attach to the line, see below |
 | `remove_url` | WooCommerce's link that removes the line |

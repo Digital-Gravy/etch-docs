@@ -37,6 +37,8 @@ A cart link outside a region, such as an **Undo** link in a drawer's status line
 - **Live values belong inside a region.** Only the content is swapped. The region element itself stays, with its attributes as first rendered, so a drawer that is the region stays open.
 - **Post cart forms to the current page.** Leave out `action`. WooCommerce shows a form's notices on the page it was posted to.
 - **Content inside a region is replaced.** Event listeners bound to elements inside it are lost, and scripts inside it do not run again. Use native controls (`popover`, `<dialog>`, `<details>`) or listen on `document`.
+- **Regions inside conditions.** Each region finds its own content in the new page, so a region that a condition removes or adds doesn't shift the others. A region the new page no longer renders is emptied. A region the new page renders for the first time shows after the next page load, so put the condition inside the region (as in the cart below) rather than around it.
+- **Reused components.** When a component with a region is placed twice and a condition hides the first copy, the two copies can swap content. Place the conditional copy after the other one.
 - **Page caches.** WooCommerce's answer is a full page. Pages with a cart are usually not cached, but a cache that ignores the cart shows a stale one.
 
 ## Build a cart
