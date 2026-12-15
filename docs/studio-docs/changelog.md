@@ -7,6 +7,27 @@ sidebar_position: 402
 
 Every change shipped to Etch Studio, newest first.
 
+## December 15, 2026 {#2026-12-15}
+
+- **Backups and rollbacks**
+
+  Etch Studio now backs up your websites automatically. To go back to an earlier version, open **Restore a backup** from the website's card on the dashboard, pick a backup and choose **Roll back**. You can undo a rollback, because the website is backed up first.
+
+  To keep the current website as it is, choose **New website** to restore the backup as a separate copy.
+
+  [Read how backups and rollbacks work,](https://docs.etchwp.com/studio/backups) including what happens to your images.
+
+## December 10, 2026 {#2026-12-10}
+
+- **Vendor Default Preset for compression**
+
+  Previously, enabling **Compress Images on Upload** required you to create and assign a compression preset first. This caused issues for users who didn’t have one.
+
+  A **default preset** is now available. It saves images as WebP with 75% compression, without resizing them.
+
+  You can select your own preset instead—or delete the default if you don’t need it.  
+  Choose a preset directly below the Compress Images on Upload setting.
+
 ## December 1, 2026 {#2026-12-01}
 
 - **Studio updates now live here**
