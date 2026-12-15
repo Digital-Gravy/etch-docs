@@ -1,7 +1,4 @@
 {
   "label": "Etch Connector",
-  "position": 330,
-  "customProps": {
-    "badge": "New"
-  }
+  "position": 330
 }

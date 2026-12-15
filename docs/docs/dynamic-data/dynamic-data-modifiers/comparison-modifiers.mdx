@@ -53,7 +53,6 @@ Making your templates **more concise and easier to maintain**:
 {/loop}
 ```
 
-
 ## Available Modifiers
 
 <table>
@@ -96,7 +95,6 @@ Making your templates **more concise and easier to maintain**:
       <td>
         Checks if two *arrays* have any elements in common.<br/>
         <a href="#intersects">More Details</a>
-        <VersionBadge version="1.1.0" style={{marginBottom: 0}}/>
       </td>
       <td><code>userRoles = ["author", "editor"]</code><br /><br /><code>&#123;userRoles.intersects(["admin", "editor"])&#125;</code> → <code>true</code></td>
     </tr>
@@ -174,7 +172,6 @@ Making your templates **more concise and easier to maintain**:
     </tr>
   </tbody>
 </table>
-
 
 ## Detailed Modifier Reference
 
@@ -257,8 +254,6 @@ The `.includes()` method checks whether a string contains a given substring or a
 
 ### `.intersects()`
 
-<VersionBadge version="1.1.0" />
-
 **Returns:** boolean (`true`/`false`) or custom true/false values
 
 The `.intersects()` method checks if two arrays have any elements in common. The check requires exact element matches and is case-sensitive for string values.
@@ -313,7 +308,6 @@ The `.less()` method checks if the current numeric or string value is less than 
   - `{item.value.less("banana", "Is Less", "Is More")}` → `"Is Less"`
   - `{item.value.less("apple", "Is Less", "Is More")}` → `"Is More"`
 
-
 ---
 
 ### `.lessOrEqual()`
@@ -353,7 +347,6 @@ The `.greater()` method checks if the current numeric or string value is greater
 | `trueValue`  | any     | `true`  | Value to return if the check is true  |
 | `falseValue` | any     | `false` |  Value to return if the check is false |
 
-
 #### Examples:
 - value = `5`
   - `{item.value.greater(3)}` → `true`
@@ -366,7 +359,6 @@ The `.greater()` method checks if the current numeric or string value is greater
   - `{item.value.greater("banana")}` → `false`
   - `{item.value.greater("apple", "Is Greater", "Is Not Greater")}` → `"Is Greater"`
   - `{item.value.greater("banana", "Is Greater", "Is Not Greater")}` → `"Is Not Greater"`
-
 
 ---
 

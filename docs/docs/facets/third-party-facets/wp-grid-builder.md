@@ -3,14 +3,11 @@ title: WP Grid Builder
 sidebar_position: 1
 last_update:
   date: 2025-12-22
-sidebar_custom_props:
-  badge: "New"
 ---
 
 # WP Grid Builder
 
 This doc covers how to use WP Grid Builder (WPGB) facets with Etch. It provides a generic workflow that applies to all facet types. We'll use Pagination as an example for you to follow along.
-
 
 ## Quick start
 
@@ -126,11 +123,9 @@ The same connection pattern applies to most facet types (search, filters, sortin
 
 You can render multiple facets for the same loop; just make sure they all target the same selector value. If you have multiple independent loops on a page, give each loop a unique `wpgb-content-*` value and use separate facets/shortcodes per loop.
 
-
 ## Multiple loops with their own facets
 
 WP Grid Builder supports multiple loops on the same page, each with their own facets. Each loop should have its own unique `wpgb-content-*` selector value, and all three components (query arg, CSS class, shortcode grid attribute) must use the same value for that loop to work correctly.
-
 
 ## Tips and best practices
 

@@ -3,11 +3,7 @@ title: Condition Prop
 sidebar_position: 65
 ---
 
-import VersionBadge from '@site/src/components/VersionBadge/VersionBadge';
-
 # Condition Prop
-
-<VersionBadge version="1.4.8" />
 
 The Condition Prop lets you show or hide a group of props based on the value of another prop or dynamic data. This is useful for building dynamic forms that adapt to user input. For example, only showing a URL field when a button is enabled, or displaying admin-only options based on a user's role.
 
@@ -21,7 +17,6 @@ In the component editor, open the props panel and select **"Condition"** from th
 <img src={require('../img/etch-condition-prop.webp').default} alt="Etch Condition Prop" style={{maxWidth: '600px'}} />
 </div>
 
-
 ## Defining the Condition
 
 After adding a Condition Prop, you can give it a **label** to identify it in the editor.
@@ -32,14 +27,11 @@ Unlike most other props, the Condition Prop does not have a key. This is intenti
 
 Next, define the condition itself by specifying a condition string similar to how you would for an [if element](../../conditional-logic/basic-conditions.md):
 
-
 <div style={{textAlign: 'center'}}>
 <img src={require('../img/etch-condition-prop-define-condition.webp').default} alt="Defining Etch Condition Prop Condition" style={{maxWidth: '400px'}} />
 </div>
 
-
 For reference on how to define conditions, see [Basic Conditions](../../conditional-logic/basic-conditions).
-
 
 ## Adding Props to the Condition
 
@@ -49,7 +41,6 @@ You can add props inside a Condition by:
 - Clicking the **add button** inside the condition to create new props directly within it
 
 All props nested inside the condition will only appear in the editor when the condition is met.
-
 
 ## Example: Button with Optional Link
 
@@ -72,7 +63,6 @@ A common use case is a button that can optionally act as a link. A toggle contro
 ```
 
 This keeps your instance inputs clean. The button props only show up when they are actually needed.
-
 
 ## Example: Role-Based Fields
 

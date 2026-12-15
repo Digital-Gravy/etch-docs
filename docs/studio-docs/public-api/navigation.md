@@ -1,8 +1,6 @@
 ---
 title: Navigation
 sidebar_position: 60
-sidebar_custom_props:
-  badge: "New"
 last_update:
   date: 2026-06-11
 ---

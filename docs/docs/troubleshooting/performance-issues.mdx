@@ -3,8 +3,6 @@ title: Performance Issues
 description: Diagnose and fix slow saves, dropped requests, and server overload while using the Etch builder
 ---
 
-import VersionBadge from '@site/src/components/VersionBadge/VersionBadge';
-
 # Performance Issues
 
 While using the builder, the Etch builder sends API requests to your server. On some hosting environments, sending many requests in parallel can overwhelm the server or trigger rate limiting. This can show up as:
@@ -17,8 +15,6 @@ While using the builder, the Etch builder sends API requests to your server. On 
 If you run into any of these, here are the things you can try.
 
 ## Lower the API concurrency limit
-
-<VersionBadge version="1.4.20" />
 
 By default, the Etch builder sends API requests without a concurrency limit. You can cap the number of concurrent requests by adding the following constant to your `wp-config.php`:
 

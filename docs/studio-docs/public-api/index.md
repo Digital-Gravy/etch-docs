@@ -1,13 +1,9 @@
 ---
 title: Introduction
 sidebar_position: 0
-sidebar_custom_props:
-  badge: "New"
 last_update:
   date: 2026-10-22
 ---
-
-import VersionBadge from '@site/src/components/VersionBadge/VersionBadge';
 
 # Public API
 
@@ -216,8 +212,6 @@ type EtchApiErrorCode =
 ```
 
 ## Feature detection
-
-<VersionBadge version="1.6.7" />
 
 Because the surface is experimental — and because a namespace can be declared but not backed on the runtime you happen to be on, in which case its methods throw `EtchApiError` with code `NOT_AVAILABLE` — detect features rather than comparing version strings.
 

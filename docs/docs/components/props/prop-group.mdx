@@ -3,11 +3,7 @@ title: Group Prop
 sidebar_position: 60
 ---
 
-import VersionBadge from '@site/src/components/VersionBadge/VersionBadge';
-
 # Group Prop
-
-<VersionBadge version="1.4.0" />
 
 The Group Prop lets you bundle multiple properties under a single key. This is useful when you want to organize related data together instead of managing many separate top-level props.
 
@@ -18,7 +14,6 @@ You can think of it like building a structured object (similar to JSON) inside y
 In the component editor, select **"Group"** from the props list.
 
 ![Etch Group Prop](../img/etch-group-prop.webp)
-
 
 ## Defining the Group
 
@@ -31,7 +26,6 @@ The key is important because all nested props are accessed through it.
 
 For example, if your group key is `hero`, you would access a nested prop like this: `{props.hero.tile}`
 
-
 ## Adding Props to the Group
 
 Once your group is created, you can add properties inside it:
@@ -40,7 +34,6 @@ Once your group is created, you can add properties inside it:
 - Use the **add button** to create new props directly inside the group
 
 Every prop inside the group becomes part of the same structured object.
-
 
 ## Preview Data
 
@@ -81,8 +74,6 @@ When your component is used, each nested prop appears as its own input, respecti
 ---
 
 ## Repeater Mode
-
-<VersionBadge version="1.4.6" />
 
 A Group Prop can be turned into a **Repeater**, allowing users to add multiple copies of the same group structure. Think of it as going from a single object to an array of objects.
 

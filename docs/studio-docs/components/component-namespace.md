@@ -3,10 +3,6 @@ title: Component Namespace
 sidebar_position: 55
 ---
 
-import VersionBadge from '@site/src/components/VersionBadge/VersionBadge';
-
-<VersionBadge version="1.4.15" />
-
 # Component Namespace
 
 The `component` namespace gives you access to metadata about the component itself from within the component's HTML. This is useful when you need to reference the component's identity or its prop defaults without hardcoding values.
@@ -86,7 +82,6 @@ If a prop is a [Class prop](./props/prop-class) with a default of `hero`, the de
 The `component` namespace is **only available inside the component's own HTML**. It works everywhere the component renders — in the component editor, on the canvas, and on the frontend. However, it is not accessible from the outside: the page or template where you place a component instance cannot read its `component` namespace.
 
 This follows the same scoping rules as `props`: component internals stay internal.
-
 
 :::tip
 `props` gives you what the user **passed in** (or the default if nothing was passed). `component.defaults` always gives you the **original default**, regardless of what the instance received. Together, they let you detect overrides and build smarter conditional logic.

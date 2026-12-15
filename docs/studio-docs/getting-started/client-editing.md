@@ -1,8 +1,6 @@
 ---
 title: Client Editing
 sidebar_position: 20
-sidebar_custom_props:
-  badge: New
 ---
 
 # Client Editing

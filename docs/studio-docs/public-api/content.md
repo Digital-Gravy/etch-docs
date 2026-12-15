@@ -1,8 +1,6 @@
 ---
 title: Content
 sidebar_position: 52
-sidebar_custom_props:
-  badge: "New"
 last_update:
   date: 2026-10-22
 ---

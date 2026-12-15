@@ -1,8 +1,6 @@
 ---
 title: Blocks
 sidebar_position: 10
-sidebar_custom_props:
-  badge: "New"
 last_update:
   date: 2026-06-24
 ---
@@ -213,7 +211,6 @@ const id = etch.blocks.create({
   },
 });
 ```
-
 
 ## Component props
 

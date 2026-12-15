@@ -5,8 +5,6 @@ last_update:
   date: 2025-10-28
 ---
 
-import VersionBadge from '@site/src/components/VersionBadge/VersionBadge';
-
 # Basic Dynamic Data Modifiers
 
 Dynamic data can be customized by applying modifiers directly to the data path.
@@ -294,7 +292,6 @@ This allows you to format or transform values before they are displayed.
     word-break: break-word;
   }
 `}</style>
-
 
 ## Detailed Modifier Reference
 
@@ -588,7 +585,6 @@ Extraction happens up to but not including end.
 ---
 
 ### `.replace()`
-<VersionBadge version="1.4.9" />
 
 **Returns:** string or original value
 
@@ -608,7 +604,6 @@ The `.replace()` method replaces the **first** occurrence of a search string wit
 ---
 
 ### `.replaceAll()`
-<VersionBadge version="1.4.9" />
 
 **Returns:** string or original value
 
@@ -634,7 +629,6 @@ Transforms `"my-blog-post"` → `"MY BLOG POST"`.
 ---
 
 ### `.htmlEncode()`
-<VersionBadge version="1.5.2" />
 
 **Returns:** string or original value
 
@@ -663,7 +657,6 @@ Renders the raw markup stored in `post.snippet` as visible text instead of letti
 ---
 
 ### `.htmlDecode()`
-<VersionBadge version="1.5.2" />
 
 **Returns:** string or original value
 

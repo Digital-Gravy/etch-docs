@@ -1,8 +1,6 @@
 ---
 title: Asset Manager
 sidebar_position: 90
-sidebar_custom_props:
-  badge: "New"
 ---
 
 # Asset Manager
@@ -77,7 +75,6 @@ When one asset is selected, a **detail panel** appears showing:
 - Image dimensions (width × height)
 - Collection badges (click to navigate to that collection)
 - **Delete** and **Compress** action buttons
-
 
 ### Alt Text
 

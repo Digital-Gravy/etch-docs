@@ -1,8 +1,6 @@
 ---
 title: Routes
 sidebar_position: 54
-sidebar_custom_props:
-  badge: "New"
 last_update:
   date: 2026-10-27
 ---
