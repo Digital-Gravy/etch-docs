@@ -172,12 +172,22 @@ form.addEventListener('submit', async (event) => {
 These work the same way: create a form or key, point your form at the
 backend's address, and post to it. Each has its own docs.
 
+Keep your labels and the `name` attributes for the fields visitors fill in.
+Replace the `action` URL and use the new provider's hidden fields. For a
+backend with one URL per form, you usually remove Web3Forms' `access_key`
+field. If you use Option B, check the new provider's response format before
+reusing the success and error handling.
+
 | Backend                                | Address looks like                 | Note                                                        |
 | -------------------------------------- | ---------------------------------- | ----------------------------------------------------------- |
 | **[Web3Forms](https://web3forms.com)** | `https://api.web3forms.com/submit` | The example on this page                                    |
 | **[Formspree](https://formspree.io)**  | `https://formspree.io/f/<form-id>` | A dashboard to browse submissions; Slack and Discord alerts |
 | **[Basin](https://usebasin.com)**      | `https://usebasin.com/f/<form-id>` | One address per form, like Formspree                        |
 | **[Getform](https://getform.io)**      | `https://getform.io/f/<form-id>`   | One address per form, like Formspree                        |
+| **[FormVoxo](https://www.formvoxo.com/docs)** | `https://www.formvoxo.com/f/<form-token>` | Copy the URL from the form settings. For a honeypot, use an empty hidden `_honey` field. |
+
+Before publishing, send one test message from a preview deployment. Check the
+visitor's confirmation and make sure the message reaches the intended inbox.
 
 ## When you need more
 
