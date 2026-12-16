@@ -323,7 +323,8 @@
   "studio-docs/content-types": [
     "README.md",
     "querying-content.md",
-    "repeater-fields.md"
+    "repeater-fields.md",
+    "rich-text-editor.md"
   ],
   "studio-docs/data-sources": [
     "README.md",
