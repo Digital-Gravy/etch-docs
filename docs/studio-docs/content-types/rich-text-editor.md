@@ -11,15 +11,6 @@ does: headings, paragraphs, lists, quotes, links and media you write here show
 up on the canvas, in previews and in the published site exactly as if you had
 added them in the Builder. There is no second copy of your content.
 
-:::caution Experimental
-The Rich Text Editor is experimental. It may change before it's final. Turn it
-on per project in **Settings → Experimental → Content Hub Rich Text Editor**.
-
-Turning the switch off only hides the editor. Nothing you've already saved
-changes.
-:::
-
-
 ## Open an item in Rich Text
 
 1. In the **Content Hub**, open an item.
