@@ -18,10 +18,14 @@ This page will serve as the master doc page for all dynamic data keys. Feel free
 | -------------------- | -------------------------------------------------------------------------------------- |
 | `id`                 | The unique identifier for the item (post, page, etc).                                  |
 | `title`              | The title of the item.                                                                 |
-| `slug`               | A canonical static route path without surrounding slashes, when available. See [routing](../routing/README.md#thisslug-and-thisishomepage). |
 | `content`            | The item's content as a block tree; use a [Render element](../elements/render.md) to render it. |
 | `createdAt`          | The item's creation date and time.                                                     |
 | `updatedAt`          | The item's last modified date and time.                                                |
+
+For the published URL path or homepage check, use
+[`getPath()` and `isHomepage()`](../routing/README.md#a-pages-address-getpath-and-ishomepage).
+The [deprecated route-derived `slug` and `isHomepage`](../routing/README.md#thisslug-and-thisishomepage-deprecated)
+are available only when Flat Records is off.
 
 ## Site Keys
 
@@ -107,9 +111,10 @@ You can use `environment.clientEditor` to show instructions to clients while the
 
 ## Etch Custom Fields Support
 
-Custom fields created within Etch can be accessed with the `fields` extension.
-
-For example, `item.fields.field_id` in a loop or `this.fields.field_id` in a page.
+With [Flat Records](../content-types/README.md#flat-records) on, read custom
+fields by key: `item.field_id` in a loop or `this.field_id` on a page. The
+examples below use this form. With the setting off, use `item.fields.field_id`
+or `this.fields.field_id`.
 
 ## Valid Property Names and Bracket Notation
 
@@ -126,7 +131,7 @@ When working with dynamic data keys, it's important to understand the rules for 
   Examples:
   - `{this["page title"]}` - Access a key with spaces
   - `{item["contact-info"]["email"]}` - Nested keys with dashes
-  - `{this.fields.categories[0].name}` - Mix dot and bracket notation
+  - `{this.categories[0].name}` - Mix dot and bracket notation
   - `{item["users"][0]["display-name"]}` - Multiple bracket notations
 
   You can use either single or double quotes in bracket notation: `{item['full name']}` and `{item["full name"]}` are equivalent.
@@ -151,7 +156,7 @@ Some dynamic data keys return arrays. For example, a content item might have a c
 _Example: Loop through the current item's custom categories field:_
 
 ```html
-{#loop this.fields.categories as category}
+{#loop this.categories as category}
 <span>{category.name}</span>
 {/loop}
 ```
@@ -163,13 +168,13 @@ You can use either **dot notation with the `.at()` modifier** or **bracket notat
 **Dot notation (using .at() modifier):**
 
 ```
-{this.fields.categories.at(0).name}
+{this.categories.at(0).name}
 ```
 
 **Bracket notation (direct array access):**
 
 ```
-{this.fields.categories[0].name}
+{this.categories[0].name}
 ```
 
 Both approaches are equivalent. Continue using dot notation for simple property names (e.g., `{this.title}`, `{item.name}`). Use bracket notation only when needed for properties with special characters or spaces (e.g., `{this["page-name"]}`, `{item["full name"]}`).

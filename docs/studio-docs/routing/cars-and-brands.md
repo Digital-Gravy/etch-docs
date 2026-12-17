@@ -25,7 +25,7 @@ The finished route tree:
 /                                              serves: Homepage
 └── brands                                     no content
     ├── {this.title.toSlug()}                  serves: all Car Brands   template: Single Car Brand
-    └── {this.fields.brand.title.toSlug()}     no content
+    └── {this.brand.title.toSlug()}            no content
         └── {this.title.toSlug()}              serves: all Cars         template: Single Car
 ```
 
@@ -41,10 +41,12 @@ Two content types, linked by a relationship:
 And two templates:
 
 - **Single Car Brand**: `<h1>{this.title}</h1>` with a short intro to the brand
-- **Single Car**: `<h1>{this.fields.brand.title} {this.title}</h1>`, for example _Northwind Breeze_
+- **Single Car**: `<h1>{this.brand.title} {this.title}</h1>`, for example _Northwind Breeze_
 
 In the Single Car template, `this` is a car: `this.title` is the model name, and
-`this.fields.brand.title` follows the relationship to the brand's title.
+`this.brand.title` follows the relationship to the brand's title. This walkthrough
+assumes [Flat Records](../content-types/README.md#flat-records) is on. If it's off,
+use `this.fields.brand.title` instead, including in route segments.
 
 ## 2. Brand pages
 
@@ -61,7 +63,7 @@ holds the routes under it. Give it a page if you want a brand overview there.
 A car's URL needs its brand in it. Build that from the car's own data:
 
 1. Under `brands`, add another **Dynamic route** and name it
-   `{this.fields.brand.title.toSlug()}`. Leave its content and template empty.
+   `{this.brand.title.toSlug()}`. Leave its content and template empty.
 2. Under that, add a **Dynamic route**, keep `{this.title.toSlug()}`, set its
    content to **All Car** and its template to **Single Car**.
 
@@ -74,7 +76,7 @@ The route that serves the content owns its whole path. For each car, Studio
 spells every segment from `brands` down with **that car** as `this`:
 
 ```text
-brands / {this.fields.brand.title.toSlug()} / {this.title.toSlug()}
+brands / {this.brand.title.toSlug()} / {this.title.toSlug()}
 brands / northwind                          / breeze
 ```
 

@@ -54,12 +54,14 @@ The name is resolved once per record, with that record as `this`. It's the same
 so essentially any dynamic data template works in a route name: fields,
 relationships, [modifiers](../dynamic-data/dynamic-data-modifiers/basic-modifiers.mdx)
 and [expression functions](../dynamic-data/expression-functions.mdx), mixed
-with plain text:
+with plain text. These field examples assume
+[Flat Records](../content-types/README.md#flat-records) is on. If it's off,
+put your custom fields under `this.fields`, for example `this.fields.year`.
 
 ```text
 {this.title.toSlug()}                     →  john
-{this.fields.year}-{this.title.toSlug()}  →  2026-launch-party
-{this.fields.brand.title.toSlug()}        →  northwind
+{this.year}-{this.title.toSlug()}          →  2026-launch-party
+{this.brand.title.toSlug()}                →  northwind
 ```
 
 A dynamic route can serve any mix of content: whole content types, records
@@ -87,12 +89,12 @@ Take this tree, where only the last route has content assigned:
 
 ```text
 brands
-└── {this.fields.brand.title.toSlug()}     no content
+└── {this.brand.title.toSlug()}            no content
     └── {this.title.toSlug()}              serves: Cars
 ```
 
 For the car _Breeze_, both expressions read the Breeze: `this.title` is `Breeze`, and
-`this.fields.brand.title` follows its _brand_ relationship to `Northwind`. The page
+`this.brand.title` follows its _brand_ relationship to `Northwind`. The page
 lands at `/brands/northwind/breeze/`. The route that owns the content owns its whole
 path.
 
@@ -189,7 +191,7 @@ Routes can overlap, for example a static `team/careers` next to a dynamic
 - **Two records nothing can tell apart fail the deploy.** If two employees are
   both called _John_, both want `/team/john/`, and the deploy stops with an
   error naming both. Make the name more specific, for example
-  `{this.title.toSlug()}-{this.fields.role.toSlug()}`.
+  `{this.title.toSlug()}-{this.role.toSlug()}`.
 - **URLs that differ only in case fail the deploy.** `/team/John/` and
   `/team/john/` are the same file on many systems and duplicate pages to
   search engines. Using `.toSlug()` avoids this.
@@ -235,11 +237,12 @@ instead.
 
 ### `this.slug` and `this.isHomepage` (deprecated)
 
-Records still carry `slug` and `isHomepage`, **read from their static routes**:
-a canonical path without the surrounding slashes. If more than one static route
-serves the record, Studio chooses the shortest path, breaking ties
-alphabetically. Prefer `getPath()` and `isHomepage()`, which also cover dynamic
-routes.
+These route-derived properties are available only with
+[Flat Records](../content-types/README.md#flat-records) off. They reflect a
+record's static routes: `slug` is the canonical path without surrounding
+slashes. If more than one static route serves the record, Studio chooses
+the shortest path, breaking ties alphabetically. Use `getPath()` and
+`isHomepage()` instead; they work with either setting and cover dynamic routes.
 
 | Published at   | `slug`       | `isHomepage` |
 | -------------- | ------------ | ------------ |
@@ -248,6 +251,9 @@ routes.
 | `/docs/intro/` | `docs/intro` | `false`      |
 | nowhere        | absent       | `false`      |
 
-A record served **only** by a dynamic route has no `slug`, even though it has
-a published address; `getPath()` gives it. A route's name can't use `slug` or
-`isHomepage` either.
+With Flat Records off, a record served **only** by a dynamic route has no
+route-derived `slug`, even though it has a published address. A route's name
+can't read `this.slug` or `this.isHomepage` in that mode.
+With Flat Records on, those names only refer to authored fields. For example,
+a route named `{this.slug}` uses the value of your own `slug` field. If you
+turn Flat Records off, rewrite that route segment before deploying again.

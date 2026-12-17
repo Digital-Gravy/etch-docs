@@ -6,7 +6,7 @@ sidebar_position: 136
 # Content Types
 
 A **content type is a kind of page**. "Team member", "Recipe" and "Course" are
-each a page with blocks and a slug like any other, plus structured fields that
+each a page with blocks and a URL once a route serves it, plus structured fields that
 belong to that kind of thing: a job title, a serving count, a difficulty level.
 
 That's the whole idea, and it's worth stating plainly because it rules out a
@@ -123,16 +123,63 @@ queries and data sources that refer to the old key.
 A **field's key** can be changed too. Every page of the type stores its value
 under that key, so renaming `role` to `job_title` moves the value on every page
 along with the definition. What Etch doesn't rewrite is your own markup and
-queries: a `{this.fields.role}` or a `where: { 'fields.role': … }` still reads
-the old key, and finds nothing, until you update it.
+queries: `{this.role}` or `where: { role: 'Designer' }` still reads the old
+key until you update it.
 
 Deleting a field deletes its value from every page.
 
-### Reading fields
+## Flat Records
 
-On a page of the type, and in a template that serves it, the page's own fields
-are under `this.fields`: `{this.fields.level}`. A [query](querying-content.md)
-returns them the same way, so a loop over courses reads `{course.fields.level}`.
+**Settings → Experimental → Flat Records** controls how your project reads
+content. Turn it on and select **Save changes**, then reload the builder. New
+projects currently start with Flat Records **off**. Existing projects keep
+their saved setting. To know which syntax to use, check the toggle rather than
+the project's age.
+
+With Flat Records on, custom field values sit beside built-in keys such as
+`id` and `title`. With it off, they're nested under `fields`. This guide and
+the linked examples use the flat form.
+
+| Where you read a field | Flat Records on | Flat Records off |
+| --- | --- | --- |
+| Page, template, route segment, or SEO | `{this.level}` | `{this.fields.level}` |
+| Loop over course records | `{course.level}` | `{course.fields.level}` |
+| JavaScript data source | `course.level` | `course.fields.level` |
+| `queryContent()` filter | `where: { level: 'beginner' }` | `where: { 'fields.level': 'beginner' }` |
+| `queryContent()` sort | `orderBy: 'level'` | `orderBy: 'fields.level'` |
+
+Linked records follow the same setting. For example, on a flat project
+`{this.instructor.bio}` reads a field on the linked instructor. Repeater rows
+and group sub-fields don't change: `{lesson.title}` still reads a repeater row.
+
+### Before switching an existing project
+
+1. **Check for reserved keys.** Studio refuses to enable Flat Records while
+   any content type has a field keyed `id`, `fields`, `title`, `content`,
+   `contentTypeId`, `contentType`, `postType`, `createdAt`, or `updatedAt`.
+   Rename those fields in the Content Hub first. Studio preserves their
+   values when you rename them, but you must update references to the old keys.
+   These keys can't be used for top-level fields while Flat Records is on.
+   Group and repeater sub-fields are unaffected.
+2. **Update your references.** The toggle doesn't move stored values, change
+   the Content Hub editor, or rewrite expressions or scripts. Update pages,
+   templates, loops, route segments, SEO expressions (including starter-site
+   metadata), JavaScript data sources, and scripts that use the
+   [content API](../public-api/content.md#item-shapes). There is no fallback
+   between the two field forms.
+3. **Check your output before deploying.** Preview the queries in the Data
+   Manager and check links, route paths and SEO on a build. If you turn the
+   setting off again, restore the nested references first. In particular, a
+   route segment that reads an authored `this.slug` or `this.isHomepage`
+   on a flat project may resolve differently or stop publishing when switched
+   back.
+
+The route-derived `{this.slug}` and `{this.isHomepage}` are **deprecated** and
+work only when Flat Records is off. Use `{getPath()}` and `{isHomepage()}` for
+the current page, or pass a record's ID, as in `{getPath(course.id)}`. These
+[expression functions](../dynamic-data/expression-functions.mdx#getpath)
+work with either setting. On a flat project, `this.slug` and `this.isHomepage`
+only read authored fields with those keys.
 
 ## Next
 

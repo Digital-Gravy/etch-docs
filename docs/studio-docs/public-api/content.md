@@ -2,7 +2,7 @@
 title: Content
 sidebar_position: 52
 last_update:
-  date: 2026-10-22
+  date: 2026-12-17
 ---
 
 # Content
@@ -10,7 +10,7 @@ last_update:
 `etch.content` (`EtchContentApi`) models the project's content in the **Content Hub**: content types, the fields they declare, and the items of each type. For the author's side of the same model, see [Content Types](../content-types/README.md).
 
 :::note Optional namespace
-`etch.content` is optional: a runtime without the `content` capability omits it. Check before using it (contract `@digital-gravy/etch-public-api` 0.13.0):
+`etch.content` is optional: a runtime without the `content` capability omits it. Check before using it:
 
 ```ts
 if (etch.environment?.capabilities.content === true) {
@@ -27,10 +27,54 @@ if (etch.environment?.capabilities.content === true) {
 - **Templates are items too**: items of a type created with `isTemplate: true`. A template type has no fields, and stays a template type for good.
 - Items carry their title and field values here, **not their blocks**. To edit an item's layout, open it with `navigation.openPostAsync()` or `openTemplateAsync()` and use [`etch.blocks`](./blocks.md).
 
+## Item shapes
+
+The `0.25` content contract of `@digital-gravy/etch-public-api` adds
+`etch.content.itemShape`. Check it on the open project before reading or
+writing items. It reports the saved [Flat Records](../content-types/README.md#flat-records)
+setting; it does not change it. Older Studio runtimes without `itemShape`
+return the older nested item API. Installing TypeScript types does not update
+the Studio runtime.
+
+Both shapes return `id`, `title` and `postType`. Create takes `postType` and
+`title`; patch can change `title` but not `postType` or `id`. A patch merges
+field values by key. Omitted values stay as they are; `null` clears a field.
+
+| API operation | `itemShape === 'flat'` | `itemShape === 'nested'` |
+| --- | --- | --- |
+| Read an item's `role` | `item.role` | `item.fields.role` |
+| Set `role` on create | `{ postType, title, role: 'Designer' }` | `{ postType, title, fields: { role: 'Designer' } }` |
+| Set `role` on patch | `{ role: 'Lead designer' }` | `{ fields: { role: 'Lead designer' } }` |
+
+`EtchContentApi` is a union of `EtchFlatContentApi` and `EtchNestedContentApi`.
+Checking `itemShape` narrows the item, create and patch types in TypeScript.
+The flat types are `EtchFlatContentItem`, `EtchFlatContentItemInput` and
+`EtchFlatContentItemPatch`. The nested equivalents use `EtchNested`. The
+unqualified `EtchContentItem`, `EtchContentItemInput` and `EtchContentItemPatch`
+types cover both shapes.
+
+### Deprecated: the route-derived item `slug`
+
+Nested items still return an optional route-derived `slug`. Don't use it to
+link to a page. In Etch templates, use `{getPath(item.id)}`. In builder scripts,
+use [`etch.routes.getPathsAsync()`](./routes.md#checking-where-content-lands)
+and match entries with `status === 'published'` and `postId === item.id`.
+
+Flat items have no route-derived `slug` or `fields` container. If a flat item
+has a `slug` field, that value is authored content and is **not** deprecated.
+Nested `fields` remains supported on nested projects. The `fields` arrays in
+**content type and field definitions** are unchanged in both modes. So are
+relationship values: the content API still reads and writes item IDs, not
+expanded records.
+
 ## API
 
+The following lists the common methods. Item inputs and results use the
+shape-specific types described above.
+
 ```ts
-interface EtchContentApi {
+interface ContentMethods {
+  readonly itemShape: 'flat' | 'nested';
   // types
   listTypesAsync(): Promise<EtchContentType[]>;        // template types included, in creation order
   getTypeAsync(key: string): Promise<EtchContentType>;
@@ -74,25 +118,6 @@ interface EtchContentTypeInput {
 interface EtchContentTypePatch {
   name?: string;
   key?: string;             // its items follow
-}
-
-interface EtchContentItem {
-  id: number;
-  title: string;
-  postType: string;
-  slug?: string;            // canonical path without slashes, as the routes decide; absent when unserved
-  fields: Record<string, unknown>;
-}
-
-interface EtchContentItemInput {
-  postType: string;
-  title: string;
-  fields?: Record<string, unknown>;
-}
-
-interface EtchContentItemPatch {
-  title?: string;
-  fields?: Record<string, unknown>; // merged per key; null clears one
 }
 ```
 
@@ -162,7 +187,10 @@ Renaming a field with a new `key` keeps every item's value under the new key. A 
 ## Example
 
 ```ts
-const team = await etch.content.createTypeAsync({
+const content = etch.content;
+if (!content) throw new Error('The content API is unavailable');
+
+const team = await content.createTypeAsync({
   name: "Team member",
   fields: [
     { key: "role", name: "Role", type: "text", required: true },
@@ -170,13 +198,14 @@ const team = await etch.content.createTypeAsync({
   ],
 });
 
-const jo = await etch.content.createItemAsync({
-  postType: team.key,
-  title: "Jo",
-  fields: { role: "Designer" },
-});
-
-await etch.content.updateItemAsync(jo.id, { fields: { role: "Lead designer" } });
+const item = { postType: team.key, title: 'Jo' };
+if (content.itemShape === 'flat') {
+  const jo = await content.createItemAsync({ ...item, role: 'Designer' });
+  await content.updateItemAsync(jo.id, { role: 'Lead designer' });
+} else {
+  const jo = await content.createItemAsync({ ...item, fields: { role: 'Designer' } });
+  await content.updateItemAsync(jo.id, { fields: { role: 'Lead designer' } });
+}
 ```
 
 Creating a non-template type also creates a matching [JavaScript data source](../data-sources/javascript.md) that queries its items, as the Content Hub does. The new item is unpublished until a [route](./routes.md) serves it or its type.

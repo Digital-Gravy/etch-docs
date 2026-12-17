@@ -62,12 +62,13 @@ There's no limit on how many items a repeater holds.
 
 ## Using a repeater in a template
 
-A repeater's value is a list, so you read it with a loop. In a template for the
-type, the current page's fields are under `this.fields`:
+A repeater's value is a list, so you read it with a loop. With
+[Flat Records](README.md#flat-records) on, the repeater is `this.lessons`.
+With it off, use `this.fields.lessons`. The sub-fields in each row are the same:
 
 ```html
 <ul class="lessons">
-  {#loop this.fields.lessons as lesson}
+  {#loop this.lessons as lesson}
     <li class="lesson">
       <h3 class="lesson__title">{lesson.title}</h3>
       <p class="lesson__summary">{lesson.summary}</p>
@@ -83,7 +84,7 @@ that's the `<li>`, once per lesson, not the `<ul>`.
 
 **What's happening here:**
 
-1. The loop targets `this.fields.lessons`, the repeater.
+1. The loop targets `this.lessons`, the repeater.
 2. Each item is aliased as `lesson`.
 3. Sub-fields are read by key: `{lesson.title}`, `{lesson.summary}`.
 
@@ -92,7 +93,7 @@ that's the `<li>`, once per lesson, not the `<ul>`.
 An **Image** sub-field resolves to the image itself, so read its `url`:
 
 ```html
-{#loop this.fields.slides as slide}
+{#loop this.slides as slide}
   <figure class="slide">
     <img src="{slide.image.url}" alt="{slide.caption}" />
     <figcaption>{slide.caption}</figcaption>
@@ -113,7 +114,7 @@ records:
 {#loop courses as course}
   <article class="course">
     <h2>{course.title}</h2>
-    {#loop course.fields.lessons as lesson}
+    {#loop course.lessons as lesson}
       <p>{lesson.title}</p>
     {/loop}
   </article>
@@ -138,7 +139,10 @@ The [Public API](../public-api/content.md#fields) and the
 define one and fill its items:
 
 ```js
-await etch.content.addFieldAsync('course', {
+const content = etch.content;
+if (!content) throw new Error('The content API is unavailable');
+
+await content.addFieldAsync('course', {
   key: 'lessons',
   name: 'Lessons',
   type: 'repeater',
@@ -148,14 +152,16 @@ await etch.content.addFieldAsync('course', {
   ]
 });
 
-await etch.content.updateItemAsync(courseId, {
-  fields: {
-    lessons: [
-      { title: 'Intro', summary: 'What we will build.' },
-      { title: 'Runes', summary: 'State in Svelte 5.' }
-    ]
-  }
-});
+const lessons = [
+  { title: 'Intro', summary: 'What we will build.' },
+  { title: 'Runes', summary: 'State in Svelte 5.' }
+];
+
+if (content.itemShape === 'flat') {
+  await content.updateItemAsync(courseId, { lessons });
+} else {
+  await content.updateItemAsync(courseId, { fields: { lessons } });
+}
 ```
 
 Writing a repeater's value replaces all of its items.

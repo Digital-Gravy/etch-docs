@@ -46,12 +46,15 @@ The same goes for the rest: a tag you write by hand stays, and the route's value
 
 ## Using dynamic data
 
-The children of a Head Element are ordinary elements, so dynamic data works inside them exactly like it does anywhere else. That's what makes the Head Element useful in templates and components: a per-page title, a canonical URL built from a slug, or a social image from a custom field.
+The children of a Head Element are ordinary elements, so dynamic data works inside them exactly like it does anywhere else. That's what makes the Head Element useful in templates and components: a per-page title, a canonical URL built with `getPath()`, or a social image from a custom field.
+
+This example assumes [Flat Records](../content-types/README.md#flat-records) is
+on. If it's off, use `course.fields.summary` instead.
 
 ```html
 <etch:head>
   <title>{course.title}</title>
-  <meta name="description" content={course.fields.summary} />
+  <meta name="description" content="{course.summary}" />
 </etch:head>
 ```
 

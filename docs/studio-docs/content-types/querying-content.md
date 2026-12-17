@@ -9,10 +9,13 @@ sidebar_position: 10
 [content type](README.md) you've defined. It's available inside a
 [JavaScript data source](../data-sources/javascript.md), and nowhere else.
 
+These examples use [Flat Records](README.md#flat-records). With that setting
+off, use `fields.` for custom field reads, filters and sorts.
+
 ```js
 return await queryContent({
 	type: 'course',
-	where: { 'fields.level': 'beginner' },
+	where: { level: 'beginner' },
 	orderBy: 'title',
 	order: 'asc',
 	limit: 10
@@ -26,7 +29,7 @@ Whatever it returns becomes the value of `data('key')`, ready to loop:
 {#loop data('beginnerCourses') as course}
   <article>
     <h2>{course.title}</h2>
-    <p>{course.fields.level}</p>
+    <p>{course.level}</p>
     <a href="{getPath(course.id)}">Read more</a>
   </article>
 {/loop}
@@ -57,19 +60,19 @@ Keys are field names, values are conditions. A bare value means equality:
 
 ```js
 where: {
-	slug: 'about'
+	level: 'beginner'
 }
 ```
 
 Everything else is an operator object:
 
-| Operator       | Example                                  | Matches                 |
-| -------------- | ---------------------------------------- | ----------------------- |
-| `not`          | `{ slug: { not: 'about' } }`             | Not equal to            |
-| `in`           | `{ slug: { in: ['about', 'contact'] } }` | Any of                  |
-| `contains`     | `{ title: { contains: 'guide' } }`       | Substring               |
-| `gt` / `gte`   | `{ id: { gte: 100 } }`                   | Greater than / or equal |
-| `lt` / `lte`   | `{ id: { lt: 50 } }`                     | Less than / or equal    |
+| Operator     | Example                                       | Matches                 |
+| ------------ | --------------------------------------------- | ----------------------- |
+| `not`        | `{ level: { not: 'beginner' } }`               | Not equal to            |
+| `in`         | `{ level: { in: ['beginner', 'advanced'] } }`  | Any of                  |
+| `contains`   | `{ title: { contains: 'guide' } }`             | Substring               |
+| `gt` / `gte` | `{ id: { gte: 100 } }`                         | Greater than / or equal |
+| `lt` / `lte` | `{ id: { lt: 50 } }`                           | Less than / or equal    |
 
 Multiple keys are combined, and all of them must match:
 
@@ -89,77 +92,62 @@ takes a string.
 
 ## Which fields you can filter and sort by
 
-The page's own columns, named as they are:
-
-`id` · `slug` · `title` · `contentTypeId` · `createdAt` ·
-`updatedAt`
-
-And every field the type declares, named `fields.<key>` — the same prefix you
-read them back under:
+With Flat Records on, use built-in keys `id`, `title`, `contentTypeId`,
+`createdAt` and `updatedAt`, or a custom field's key, such as `level`. `slug`
+refers to an authored field, not a URL decided by a route:
 
 ```js
 return await queryContent({
 	type: 'course',
-	where: { 'fields.level': 'beginner', 'fields.duration': { lte: 60 } },
-	orderBy: 'fields.duration'
+	where: { level: 'beginner', duration: { lte: 60 } },
+	orderBy: 'duration'
 });
 ```
 
-Both work in `where` and `orderBy`, and the two can be mixed in one query.
-Values compare as the field's type: a number field compares as a number, a
-boolean as a boolean.
+Built-in and custom keys can be mixed in `where` and `orderBy`. Values compare
+as the field's type: a number field compares as a number, a boolean as a
+boolean.
 
-**An item with no value for the field matches nothing** — not even `not`, which
-asks whether a value differs and needs a value to ask about. A key nothing has
-is the same case, so `fields.levl` is an empty result rather than an error.
-Check the spelling in the Data Manager's preview when a filter comes back with
-less than you expected.
+With Flat Records off, write `where: { 'fields.level': 'beginner' }` and
+`orderBy: 'fields.duration'`. In that mode, bare `slug` refers to the legacy
+[route-derived slug](../routing/README.md#thisslug-and-thisishomepage-deprecated).
 
-Dropping the prefix is different: `where: { level: … }` is an error, because
-that slot is where a page column goes and there is no column called `level`.
+**An item with no value for the field matches nothing** — not even `not`. A
+valid field key that no item has also matches nothing. Check your spelling
+in the Data Manager preview if a filter returns fewer items than expected.
 
 ## What comes back
 
-An array of records. Each one is the page's own columns, with the values of its
-declared fields under `fields`:
+An array of records. With Flat Records on, custom field values sit beside
+built-in keys. For example, one record from a query with `omit: ['content']`
+looks like this (some keys omitted for clarity):
 
 ```json
 {
   "id": 12,
-  "slug": "morning-vinyasa",
   "title": "Morning Vinyasa",
   "contentTypeId": 4,
-  "content": [ … ],
-  "fields": {
-    "level": "beginner",
-    "duration": 45,
-    "instructor": "Ada Lovelace"
-  },
+  "level": "beginner",
+  "duration": 45,
   "createdAt": "2026-08-01T09:12:00.000Z",
   "updatedAt": "2026-08-04T14:03:00.000Z"
 }
 ```
 
-Two things to note:
-
-- **`content` is the page's block tree**, decoded. It's returned but there is
-  nothing useful to do with it in markup, since it's a document, not a value.
-  Pass `omit: ['content']` to [leave it out](#leaving-keys-out).
-- **Your fields have a namespace of their own.** Read them as
-  `{course.fields.level}`, never `{course.level}`. Nothing you name can collide
-  with a page column, so a field keyed `title` is yours — and a column added to
-  pages in a later release can't take a key away from a field you already
-  defined.
+Read `{course.level}` in markup. With Flat Records off, read
+`{course.fields.level}` instead. To link to the page in either mode, use
+`{getPath(course.id)}` in the template. `getPath()` isn't available inside
+a JavaScript data source, so return the ID if the template needs a link.
 
 The Data Manager's preview pane shows the real records for your query, which is
 the quickest way to confirm a shape before writing the loop.
 
 ## Relationship fields
 
-A relationship field comes back resolved into the full record it links to,
-block tree included — and that record's own links are resolved too, three
-levels deep by default. A link past the last resolved level is the `id` it
-points at.
+A relationship field resolves to the record it links to, in the same project
+shape as the rest of the results. That record's own links are resolved too,
+three levels deep by default. A link past the last resolved level is the
+`id` it points at.
 
 On a densely linked content model the payload multiplies with every level and
 can exhaust the sandbox's memory. Pass `relationDepth` to resolve less:
@@ -182,17 +170,18 @@ return await queryContent({
 
 `omit` lists a record's own keys to leave out of every item, linked records
 included. `content` is the one that matters: a block tree is most of a record,
-so a menu or listing that reads only titles and slugs should always pass it:
+so a menu or listing that doesn't need the block tree can leave it out:
 
 ```js
 return await queryContent({ type: 'course', omit: ['content'] });
 ```
 
-Any key but `id` can be left out: `slug`, `title`, `isHomepage`,
-`contentTypeId`, `contentType`, `content`, `fields`, `createdAt` and
-`updatedAt`. `id` always stays. Leaving out `fields` also skips resolving
-relationship links, since links only ever live under `fields`. A key you leave
-out can still be used in `where` and `orderBy`.
+Supported keys are `title`, `contentTypeId`, `contentType`, `content`,
+`createdAt`, `updatedAt`, `fields`, `slug` and `isHomepage`. `id` always stays.
+Use `omit: ['fields']` to leave out all custom field values and skip resolving
+relationship links, in either mode. On a flat project, `slug` and `isHomepage`
+are already absent unless you defined fields with those names. A key you
+omit can still be used in `where` and `orderBy` if it is queryable.
 
 If a loop needs only a few values, return a compact projection instead of the
 raw records:
@@ -206,8 +195,8 @@ const courses = await queryContent({
 
 return courses.map((course) => ({
 	title: course.title,
-	slug: course.slug,
-	instructor: course.fields.instructor?.title
+	id: course.id,
+	instructor: course.instructor?.title
 }));
 ```
 
@@ -219,7 +208,7 @@ Data Manager:
 | Message                                                                                                                     | Cause                                                                                                           |
 | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `content type "course" does not exist`                                                                                      | No type with that key in this project                                                                           |
-| `invalid query: Unknown field "level" — available fields: id, slug, title, contentTypeId, createdAt, updatedAt` | A `where` or `orderBy` naming no page column — most often a declared field written without its `fields.` prefix |
+| `invalid query: Unknown field …` | A filter or sort key that isn't valid for this project: check the `fields.` prefix and the built-in keys listed above. |
 | `invalid query: limit: must be a positive number, or -1 for no limit`                                                       | A malformed clause; the message names the problem                                                               |
 | `queryContent failed: …`                                                                                                    | Anything else                                                                                                   |
 
@@ -245,16 +234,20 @@ return await queryContent({
 });
 ```
 
-### One page by slug
+### One course by an authored slug field
+
+If your flat `course` type defines a text field keyed `slug`, look it up by
+that value:
 
 ```js
 const [slug] = args;
-const [page] = await queryContent({ where: { slug } });
+const [course] = await queryContent({ type: 'course', where: { slug }, limit: 1 });
 
-return page;
+return course;
 ```
 
-Used as `{data('pageBySlug', 'about').title}`.
+Used as `{data('courseBySlug', 'morning-vinyasa').title}`. This does not look
+up a published path.
 
 ### Paged listing driven by arguments
 

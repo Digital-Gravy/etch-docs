@@ -270,7 +270,7 @@ A record published at more than one path returns its shortest, skipping paths wh
 
 - `{getPath()}` on the About page → `"/about/"`
 - `{getPath(post.id)}` → `"/blog/hello/"`
-- `{getPath(this.fields.author.id)}` for a related record → `"/team/ada/"`
+- `{getPath(this.author.id)}` for a related record on a [flat project](../content-types/README.md#flat-records) → `"/team/ada/"`
 
 #### Example use case: Link every post in a loop
 

@@ -65,8 +65,11 @@ they are resolved **once per record**, with that record as `this`:
 
 ```text
 {this.title} | Acme                     →  Breeze | Acme
-{this.fields.summary}                   →  the record's own summary
+{this.summary}                          →  the record's own summary
 ```
+
+`{this.summary}` assumes [Flat Records](../content-types/README.md#flat-records)
+is on. If it's off, use `{this.fields.summary}`.
 
 Put `{this.title} | Acme` on the root and every page in the site gets its own
 title in that shape, without setting a title per route.

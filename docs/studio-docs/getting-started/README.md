@@ -31,6 +31,10 @@ your account.
 The name has to be unique on your account. Studio creates the project and drops
 you straight into the builder for it.
 
+New projects currently use nested content fields. To use the flat field syntax
+shown in Studio's content examples, turn on
+[Flat Records](../content-types/README.md#flat-records) in **Settings → Experimental**.
+
 ![The Websites dashboard, with the New website name field in the header and several project cards below it](../images/websites-dashboard.webp)
 
 Each project is a card on the dashboard; selecting one opens its builder. The

@@ -177,12 +177,15 @@ Used as `data('content', 'course', 6)`.
 
 ### Grouping content for nested loops
 
+This example uses [Flat Records](../content-types/README.md#flat-records).
+If it's off, use `course.fields.level` instead of `course.level`.
+
 ```js
 const courses = await queryContent({ type: 'course', limit: -1 });
 
 const byLevel = {};
 for (const course of courses) {
-	(byLevel[course.fields.level] ??= []).push(course);
+	(byLevel[course.level] ??= []).push(course);
 }
 
 return Object.entries(byLevel).map(([level, items]) => ({ level, items }));
