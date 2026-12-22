@@ -78,7 +78,7 @@ stay on the page and see the result in place.
 | **[Web3Forms](https://web3forms.com)** | [docs.web3forms.com](https://docs.web3forms.com) | 250 free submissions a month; the one used in our guide |
 | **[Formspree](https://formspree.io)**  | [help.formspree.io](https://help.formspree.io)   | A dashboard to browse submissions                       |
 | **[Basin](https://usebasin.com)**      | [docs.usebasin.com](https://docs.usebasin.com)   | One address per form                                    |
-| **[Getform](https://getform.io)**      | [getform.io/docs](https://getform.io/docs)       | One address per form                                    |
+| **[Forminit](https://forminit.com)**   | [forminit.com/docs](https://forminit.com/docs/)  | Fields need Forminit's own names                        |
 
 **Step-by-step guide:** [Sending your form to a form backend](form-backends.md),
 with Web3Forms.

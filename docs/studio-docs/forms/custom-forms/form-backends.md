@@ -172,12 +172,12 @@ form.addEventListener('submit', async (event) => {
 These work the same way: create a form or key, point your form at the
 backend's address, and post to it. Each has its own docs.
 
-| Backend                                | Address looks like                 | Note                                                        |
-| -------------------------------------- | ---------------------------------- | ----------------------------------------------------------- |
-| **[Web3Forms](https://web3forms.com)** | `https://api.web3forms.com/submit` | The example on this page                                    |
-| **[Formspree](https://formspree.io)**  | `https://formspree.io/f/<form-id>` | A dashboard to browse submissions; Slack and Discord alerts |
-| **[Basin](https://usebasin.com)**      | `https://usebasin.com/f/<form-id>` | One address per form, like Formspree                        |
-| **[Getform](https://getform.io)**      | `https://getform.io/f/<form-id>`   | One address per form, like Formspree                        |
+| Backend                                | Address looks like                 | Note                                                                                                  |
+| -------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **[Web3Forms](https://web3forms.com)** | `https://api.web3forms.com/submit` | The example on this page                                                                              |
+| **[Formspree](https://formspree.io)**  | `https://formspree.io/f/<form-id>` | A dashboard to browse submissions; Slack and Discord alerts                                           |
+| **[Basin](https://usebasin.com)**      | `https://usebasin.com/f/<form-id>` | One address per form, like Formspree                                                                  |
+| **[Forminit](https://forminit.com)**   | `https://forminit.com/f/<form-id>` | Fields need [Forminit's own names](https://forminit.com/docs/form-blocks/), such as `fi-sender-email` |
 
 ## When you need more
 
