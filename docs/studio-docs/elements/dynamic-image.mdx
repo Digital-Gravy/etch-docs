@@ -55,11 +55,6 @@ In a loop over a [content query](../content-types/querying-content.md):
 {/loop}
 ```
 
-:::note
-If **Settings → Experimental → Flat Records** is off in your project, add
-`fields` before the key: `{this.fields.image.id}` and `{story.fields.image.id}`.
-:::
-
 ## Other attributes
 
 Attributes set on the Dynamic Image element are passed through to the rendered `<img>` tag, except for `mediaId`, `maximumSize`, and `useSrcSet`. When a Media ID is set, Studio generates the `src` from the selected asset.
