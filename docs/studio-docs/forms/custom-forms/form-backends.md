@@ -132,16 +132,15 @@ form.addEventListener('submit', async (event) => {
 	try {
 		const response = await fetch(form.action, {
 			method: 'POST',
-			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-			body: JSON.stringify(Object.fromEntries(new FormData(form)))
+			headers: { Accept: 'application/json' },
+			body: new FormData(form)
 		});
 
-		const result = await response.json();
-
-		if (result.success) {
+		if (response.ok) {
 			form.reset();
 			status.textContent = 'Thanks! We will be in touch.';
 		} else {
+			const result = await response.json();
 			status.textContent = result.message || 'Something went wrong. Please try again.';
 		}
 	} catch (error) {
@@ -153,8 +152,9 @@ form.addEventListener('submit', async (event) => {
 });
 ```
 
-- **The fields are sent as JSON**, including the hidden `access_key`.
-- **`result.success`** is `true` when Web3Forms accepted the submission.
+- **`new FormData(form)`** sends every named field, including the hidden
+  `access_key`.
+- **`response.ok`** is `true` when Web3Forms accepted the submission.
 - **`result.message`** explains what went wrong when it didn't, and the script
   shows it to the visitor.
 - **The address comes from the form's `action`**, so it lives in one place. If
@@ -169,8 +169,8 @@ form.addEventListener('submit', async (event) => {
 
 ## Other form backends
 
-These work the same way: create a form or key, point your form at the
-backend's address, and post to it. Each has its own docs.
+These work the same way, with either option: create a form or key, point your
+form at the backend's address, and post to it. Each has its own docs.
 
 | Backend                                | Address looks like                 | Note                                                                                                  |
 | -------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------- |
