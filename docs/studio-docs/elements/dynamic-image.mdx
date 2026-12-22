@@ -32,6 +32,29 @@ Since the Dynamic Image element just needs a media id to render an image, it wor
 
 For example, if you want to create a gallery, you can loop over an array of media ids and pass each id to the Dynamic Image element inside the loop.
 
+## Images from the Content Hub
+
+An **Image** field on a [content type](../content-types/README.md) gives you the
+image as an object. Pass its `id` to `mediaId`. These examples use a field with
+the key `image`; replace it with your own.
+
+On a page of the type, or in its template:
+
+```html
+<etch:img mediaId="{this.fields.image.id}" />
+```
+
+In a loop over a [content query](../content-types/querying-content.md):
+
+```html
+{#loop data('stories') as story}
+  <article>
+    <etch:img mediaId="{story.fields.image.id}" />
+    <h2>{story.title}</h2>
+  </article>
+{/loop}
+```
+
 ## Other attributes
 
 Attributes set on the Dynamic Image element are passed through to the rendered `<img>` tag, except for `mediaId`, `maximumSize`, and `useSrcSet`. When a Media ID is set, Studio generates the `src` from the selected asset.
