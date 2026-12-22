@@ -41,7 +41,7 @@ the key `image`; replace it with your own.
 On a page of the type, or in its template:
 
 ```html
-<etch:img mediaId="{this.fields.image.id}" />
+<etch:img mediaId="{this.image.id}" />
 ```
 
 In a loop over a [content query](../content-types/querying-content.md):
@@ -49,11 +49,16 @@ In a loop over a [content query](../content-types/querying-content.md):
 ```html
 {#loop data('stories') as story}
   <article>
-    <etch:img mediaId="{story.fields.image.id}" />
+    <etch:img mediaId="{story.image.id}" />
     <h2>{story.title}</h2>
   </article>
 {/loop}
 ```
+
+:::note
+If **Settings → Experimental → Flat Records** is off in your project, add
+`fields` before the key: `{this.fields.image.id}` and `{story.fields.image.id}`.
+:::
 
 ## Other attributes
 
