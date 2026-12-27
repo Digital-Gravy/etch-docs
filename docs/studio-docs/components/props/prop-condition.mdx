@@ -5,7 +5,7 @@ sidebar_position: 65
 
 # Condition Prop
 
-The Condition Prop lets you show or hide a group of props based on the value of another prop or dynamic data. This is useful for building dynamic forms that adapt to user input. For example, only showing a URL field when a button is enabled, or displaying admin-only options based on a user's role.
+The Condition Prop lets you show or hide a group of props based on the value of another prop or dynamic data. This is useful for building dynamic forms that adapt to user input. For example, only showing a URL field when a button is enabled, or hiding technical options from your clients.
 
 The Condition Prop is not a traditional prop. It doesn't produce a key or value in your data, but instead acts as a visibility wrapper that controls when the props inside it are shown in the editor.
 
@@ -64,30 +64,36 @@ A common use case is a button that can optionally act as a link. A toggle contro
 
 This keeps your instance inputs clean. The button props only show up when they are actually needed.
 
-## Example: Role-Based Fields
+## Example: Hide Props from Clients
 
-Conditions can also reference dynamic data, not just other props. In this example, the current user's role is used to gate admin-only fields so that only administrators see them.
+Conditions can also reference dynamic data, not just other props. In this example, `environment.clientEditor` hides technical props while a [client](../../getting-started/client-editing) edits the website, so they only see the content they are meant to change.
 
 **Props setup:**
 
 | Prop | Type | Key |
 |---|---|---|
 | Heading | Text | `heading` |
-| *Condition: current_user.role is administrator* | Condition | — |
-| &rarr; Custom CSS Class | Text | `cssClass` |
-| &rarr; Debug Mode | Toggle | `debugMode` |
+| *Condition: `!environment.clientEditor`* | Condition | — |
+| &rarr; Section ID | Text | `sectionId` |
+| &rarr; Show Divider | Toggle | `showDivider` |
 
 **Template:**
 ```html
-<section class="{props.cssClass}">
+<section id="{props.sectionId}">
   <h2>{props.heading}</h2>
-  {#if props.debugMode}
-    <pre>Debug info...</pre>
+  {#if props.showDivider}
+    <hr />
   {/if}
 </section>
 ```
 
-When the logged-in user is not an administrator, the `cssClass` and `debugMode` inputs are hidden from the editor entirely, keeping the interface clean for everyday use.
+Your team sees all three props. Clients only see **Heading**. The hidden props keep their values, so the component looks the same for everyone and on the published site.
+
+To check the result, view the builder as a client from the action bar and select the component.
+
+:::tip Nested components
+Add the condition to the component you place on the page. When a client clicks a component nested in its definition, the props of the placed component open instead, so the props you pass down to nested components stay connected.
+:::
 
 ---
 
