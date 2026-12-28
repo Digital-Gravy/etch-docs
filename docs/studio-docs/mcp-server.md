@@ -4,7 +4,7 @@ sidebar_position: 335
 sidebar_custom_props:
   badge: New
 last_update:
-  date: 2026-11-12
+  date: 2026-12-21
 ---
 
 # MCP Server
@@ -31,9 +31,11 @@ The server address is:
 https://studio.etchbuilder.io/mcp
 ```
 
-- **Claude (claude.ai or the desktop app):** open **Settings → Connectors**,
-  select **Add custom connector**, and paste the address. It then works in the
-  mobile app too.
+- **Claude (claude.ai or the desktop app):** open **Plugins** in the sidebar
+  (`claude.ai/plugins`), choose **Add** → **Add custom connector** (or
+  **Custom** → **Web**), and paste the address. On Team and Enterprise
+  plans, owners add it under **Organization settings → Connectors → Add →
+  Custom → Web**. It then works in the mobile app too.
 - **Claude Code:** run
   `claude mcp add --transport http etch-studio https://studio.etchbuilder.io/mcp`.
 - **Other clients:** add it as a remote (HTTP) MCP server. See your client's
