@@ -169,8 +169,10 @@ form.addEventListener('submit', async (event) => {
 
 ## Other form backends
 
-These work the same way, with either option: create a form or key, point your
-form at the backend's address, and post to it. Each has its own docs.
+For either option, create a form or key with the new backend. Before changing
+the `action`, remove the Web3Forms `access_key` so you don't send it to the new
+service. Check which field names it expects for the subject, redirect and spam
+trap. For option B, also check which field holds the error message.
 
 | Backend                                | Address looks like                 | Note                                                                                                  |
 | -------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------- |
@@ -178,6 +180,7 @@ form at the backend's address, and post to it. Each has its own docs.
 | **[Formspree](https://formspree.io)**  | `https://formspree.io/f/<form-id>` | A dashboard to browse submissions; Slack and Discord alerts                                           |
 | **[Basin](https://usebasin.com)**      | `https://usebasin.com/f/<form-id>` | One address per form, like Formspree                                                                  |
 | **[Forminit](https://forminit.com)**   | `https://forminit.com/f/<form-id>` | Fields need [Forminit's own names](https://forminit.com/docs/form-blocks/), such as `fi-sender-email` |
+| **[Formward](https://formward.eu/migrate/web3forms)** | `https://forms.formward.eu/f/<form-id>` | Use `_redirect` for option A. Read `result.error` for option B. |
 
 ## When you need more
 
